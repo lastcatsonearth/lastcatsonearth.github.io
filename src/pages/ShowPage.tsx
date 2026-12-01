@@ -109,7 +109,7 @@ const ShowPage = () => {
                             <ArrowLeft className="h-3.5 w-3.5" /> {t.shows}
                         </Link>
                         <p className="mt-6 text-xs font-black uppercase tracking-[0.3em] text-cat-orange">{date}</p>
-                        <h1 className="mt-3 text-5xl font-black uppercase leading-[0.85] tracking-tighter sm:text-8xl lg:text-9xl phone-landscape:text-5xl">{show.title}</h1>
+                        <h1 className="mt-3 text-[clamp(1.75rem,8.5vw,7.5rem)] font-black uppercase leading-[0.85] tracking-tighter phone-landscape:text-5xl">{show.title}</h1>
                         <p className="mt-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white/70">
                             <MapPin className="h-4 w-4 text-cat-orange" /> {show.venue[lang]} · {show.city[lang]}, {show.country[lang]}
                         </p>

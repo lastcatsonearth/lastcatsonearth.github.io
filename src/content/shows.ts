@@ -53,6 +53,7 @@ export const shows: Show[] = [
         country: { en: "Germany", de: "Deutschland" },
         countryCode: "DE",
         image: maerchenbazar1,
+        imagePosition: "center 42%",
         text: {
             en: "A packed winter night in the Goldmarie tent at Munich's Märchenbazar, one day after UNDERWATER came out.",
             de: "Ein voller Winterabend im Zelt Goldmarie auf dem Münchner Märchenbazar, einen Tag nach dem Release von UNDERWATER.",
