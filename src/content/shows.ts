@@ -3,6 +3,7 @@
 // add an entry here (newest first), then add /shows/<slug> + /en/shows/<slug> to public/sitemap.xml.
 import type { Lang } from "@/i18n/LanguageContext";
 import type { EventDetails } from "@/content/eventSchema";
+import maerchenbazar1 from "@/assets/booking/photos/maerchenbazar/1.webp";
 import zamanand18 from "@/assets/booking/photos/zamanand/18.webp";
 import renazzo7 from "@/assets/booking/photos/renazzo/7.webp";
 import utting2 from "@/assets/booking/photos/alte_utting/photo_2.webp";
@@ -37,6 +38,37 @@ export type Show = EventDetails & {
 };
 
 export const shows: Show[] = [
+    {
+        slug: "maerchenbazar-munich-november-2026",
+        title: "Märchenbazar",
+        gallery: "maerchenbazar",
+        date: "2026-11",
+        day: "2026-11-28",
+        time: "19:30",
+        endTime: "21:30",
+        price: 0,
+        organizer: { name: "Märchenbazar München", url: "https://www.munich.travel/pois/maerkte-feste/maerchenbazar-muenchen" },
+        venue: { de: "Märchenbazar, Zelt Goldmarie", en: "Märchenbazar, Goldmarie tent" },
+        city: { en: "Munich", de: "München" },
+        country: { en: "Germany", de: "Deutschland" },
+        countryCode: "DE",
+        image: maerchenbazar1,
+        text: {
+            en: "A packed winter night in the Goldmarie tent at Munich's Märchenbazar, one day after UNDERWATER came out.",
+            de: "Ein voller Winterabend im Zelt Goldmarie auf dem Münchner Märchenbazar, einen Tag nach dem Release von UNDERWATER.",
+        },
+        story: {
+            de: [
+                "Der Märchenbazar ist Münchens Wintermarkt im Olympiapark Süd: Zelte voller Lichter, Kunsthandwerk, Essen und jeden Abend Livemusik. Am 28. November 2026 haben wir im Zelt Goldmarie gespielt, bei freiem Eintritt und zusammen mit Cammi Kol.",
+                "Es war unsere erste Show nach dem Release von UNDERWATER, und wir haben den Song zum ersten Mal live für euch gespielt. Dazu eigene Songs, neu gedachte Cover und ein Zelt, das bis zum letzten Song mitgemacht hat.",
+            ],
+            en: [
+                "Märchenbazar is Munich's winter market in Olympiapark Süd: tents full of lights, crafts, food and live music every night. On 28 November 2026 we played the Goldmarie tent, with free entry and together with Cammi Kol.",
+                "It was our first show after UNDERWATER came out, and we played the song live for you for the first time. Add our own songs, reworked covers and a tent that stayed with us until the very last song.",
+            ],
+        },
+        videos: [],
+    },
     {
         slug: "zamanand-festival-munich-september-2026",
         title: "Zamanand Festival",

@@ -20,6 +20,16 @@ export type Gig = EventDetails & {
 
 export const gigs: Gig[] = [
     {
+        date: "2027-02-05",
+        title: "Last Cats on Earth live",
+        venue: "BOB'S Kiezbar",
+        city: { de: "Augsburg", en: "Augsburg" },
+        countryCode: "DE",
+        time: "20:30",
+        url: "https://bobs.de/veranstaltungen/last-cats-on-earth-live-in-bobs-kiezbar/",
+        organizer: { name: "BOB'S Augsburg", url: "https://bobs.de/" },
+    },
+    {
         date: "2026-11-28",
         title: "Märchenbazar",
         venue: "Olympiapark Süd",
