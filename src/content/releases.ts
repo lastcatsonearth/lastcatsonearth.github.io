@@ -88,8 +88,8 @@ Tim Tischler – bass
 Thomas Matten – drums`,
         links: [
             { label: "Bandcamp", href: "https://lastcatsonearth.bandcamp.com/track/underwater" },
-            { label: "Spotify", href: spotifyArtist },
-            { label: "Apple Music", href: appleArtist },
+            { label: "Spotify", href: "https://open.spotify.com/album/0rmXynNVMjAsd48JtcKKkw" },
+            { label: "Apple Music", href: "https://music.apple.com/us/album/underwater-single/6836147511" },
         ],
     },
     {
