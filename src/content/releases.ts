@@ -28,6 +28,8 @@ export type Release = {
     smartLink?: string;
     /** Streaming and store links, shown as buttons. */
     links: { label: string; href: string }[];
+    /** YouTube id of the official lyric video / music video, if there is one. */
+    videoId?: string;
 };
 
 const appleArtist = socials.find((s) => s.label === "Apple Music")?.href ?? "";
@@ -37,6 +39,7 @@ export const releases: Release[] = [
     {
         slug: "underwater",
         title: "UNDERWATER",
+        videoId: "0SgYWV2lObM",
         releaseAt: "2026-11-27T00:00:00+01:00",
         cover: underwaterCover,
         audio: underwaterAudio,
@@ -95,6 +98,7 @@ Thomas Matten – drums`,
     {
         slug: "never-stop",
         title: "NEVER STOP",
+        videoId: "4mrc4n84ZuI",
         releaseAt: "2026-09-11T00:00:00+02:00",
         cover: neverStopCover,
         audio: neverStopAudio,

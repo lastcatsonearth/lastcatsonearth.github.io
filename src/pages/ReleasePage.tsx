@@ -1,8 +1,10 @@
-import { ArrowLeft, ArrowUpRight, Instagram } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Instagram, Play } from "lucide-react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
+import VideoOverlay from "@/components/VideoOverlay";
 import { Seo } from "@/components/Seo";
 import NotFound from "@/pages/NotFound";
 import { SITE_NAME, SITE_URL, externalProps, socials } from "@/config/site";
@@ -30,6 +32,8 @@ const copy = {
         listenOn: "Hören auf",
         about: "Der Song",
         lyrics: "Lyrics",
+        video: "Lyric Video",
+        play: "Abspielen",
         credits: "Credits",
         ctaHeading: "Live klingt er noch besser.",
         cta: "Nächste Shows",
@@ -53,6 +57,8 @@ const copy = {
         listenOn: "Listen on",
         about: "The song",
         lyrics: "Lyrics",
+        video: "Lyric video",
+        play: "Play",
         credits: "Credits",
         ctaHeading: "It sounds even better live.",
         cta: "Upcoming shows",
@@ -85,6 +91,7 @@ const ReleasePage = () => {
     const { lang } = useLanguage();
     const p = useLocalePath();
     const t = copy[lang];
+    const [video, setVideo] = useState<string | null>(null);
     const countdown = useReleaseCountdown(release?.releaseAt ?? "2000-01-01T00:00:00Z");
 
     if (!release) return <NotFound />;
@@ -199,6 +206,33 @@ const ReleasePage = () => {
                     </div>
                 </header>
 
+                {/* ── Lyric video ── */}
+                {release.videoId && (
+                    <section className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
+                        <h2 className="text-xs font-black uppercase tracking-[0.3em] text-cat-orange">{t.video}</h2>
+                        <button
+                            type="button"
+                            onClick={() => setVideo(`https://www.youtube-nocookie.com/embed/${release.videoId}?autoplay=1`)}
+                            className="group relative mt-5 block aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 text-left"
+                            aria-label={`${t.play}: ${release.title} – ${t.video}`}
+                        >
+                            <img
+                                src={`https://i.ytimg.com/vi/${release.videoId}/hqdefault.jpg`}
+                                alt={`${release.title} – ${t.video} – ${SITE_NAME}`}
+                                loading="lazy"
+                                className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                            />
+                            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                            <span className="absolute bottom-4 left-4 flex items-center gap-3 sm:bottom-6 sm:left-6">
+                                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cat-orange text-black transition group-hover:scale-110">
+                                    <Play className="ml-0.5 h-5 w-5 fill-current" />
+                                </span>
+                                <span className="text-lg font-black uppercase tracking-wide">{release.title} · {t.video}</span>
+                            </span>
+                        </button>
+                    </section>
+                )}
+
                 {/* ── About + lyrics ── */}
                 <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pb-20 sm:px-8 md:grid-cols-2">
                     <section>
@@ -248,6 +282,7 @@ const ReleasePage = () => {
                     </div>
                 </section>
             </main>
+            {video && <VideoOverlay url={video} onClose={() => setVideo(null)} />}
         </div>
     );
 };
