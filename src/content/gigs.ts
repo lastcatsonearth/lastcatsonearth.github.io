@@ -20,6 +20,18 @@ export type Gig = EventDetails & {
 
 export const gigs: Gig[] = [
     {
+        // We play last (around 23:00) after two other acts. Free entry (confirmed by Antonio).
+        date: "2026-12-08",
+        title: "Last Cats on Earth live",
+        venue: "Kennedy's Bar & Restaurant",
+        city: { de: "München", en: "Munich" },
+        countryCode: "DE",
+        time: "23:00",
+        url: "https://www.google.com/maps/search/?api=1&query=Kennedy%27s+Bar+%26+Restaurant+Sendlinger-Tor-Platz+11+M%C3%BCnchen",
+        organizer: { name: "Kennedy's Bar & Restaurant" },
+        price: 0,
+    },
+    {
         date: "2027-02-05",
         title: "Last Cats on Earth live",
         venue: "BOB'S Kiezbar",
