@@ -14,7 +14,7 @@ export const gigsJsonLd = () =>
     upcomingGigs().map((g) =>
         musicEventJsonLd({
             ...g,
-            description: `${SITE_NAME} live bei ${g.title} in ${g.city.de}: Funk Rock, Alternative Rock, eigene Songs und Cover.`,
+            description: `${SITE_NAME} live ${g.title.toLowerCase().includes("last cats") ? "im" : `bei ${g.title} im`} ${g.venue}, ${g.city.de}: Funk Rock, Alternative Rock, eigene Songs und Cover.`,
             city: g.city.de,
             image: g.flyer ?? "/og-image.jpg",
             ticketUrl: g.url,
