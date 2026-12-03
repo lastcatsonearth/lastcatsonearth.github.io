@@ -31,7 +31,10 @@ export const gigs: Gig[] = [
         url: "https://www.bandsintown.com/e/109236957",
         flyer: kennedysFlyer,
         organizer: { name: "Kennedy's Bar & Restaurant" },
+        address: { street: "Sendlinger-Tor-Platz 11", postalCode: "80336" },
         price: 0,
+        // Bandsintown event / RSVP went live on this day
+        ticketsFrom: "2026-12-03",
     },
     {
         date: "2027-02-05",
@@ -42,6 +45,10 @@ export const gigs: Gig[] = [
         time: "20:30",
         url: "https://bobs.de/veranstaltungen/last-cats-on-earth-live-in-bobs-kiezbar/",
         organizer: { name: "BOB'S Augsburg", url: "https://bobs.de/" },
+        address: { street: "Ulmer Str. 43", postalCode: "86154" },
+        // Announced on the site and on bobs.de on this day
+        ticketsFrom: "2026-12-01",
+        // TODO price: ask BOB'S / Antonio (no price on bobs.de yet). Google flags price + priceCurrency until set.
     },
     {
         date: "2026-11-28",
