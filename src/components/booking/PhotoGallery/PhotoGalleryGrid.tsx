@@ -8,8 +8,8 @@ interface Props {
 }
 
 const MAX_VISIBLE = 5;
-const FEATURED_TITLE = "Zamanand Festival";
-const FEATURED_POS = ["center", "center", "center", "center", "75% center"];
+// The latest show (first row) gets the big tiles; older shows stay compact.
+const FEATURED_POS = "center 35%";
 const DEFAULT_POS = "center 40%";
 
 
@@ -29,7 +29,7 @@ const GalleryRow = React.memo(function GalleryRow({
 }) {
     const total = show.photos.length;
     const remaining = total - MAX_VISIBLE;
-    const featured = show.showTitle === FEATURED_TITLE;
+    const featured = showIdx === 0;
     const aspect = featured ? "aspect-[4/3]" : "aspect-[7/3]";
 
     return (
@@ -70,7 +70,7 @@ const GalleryRow = React.memo(function GalleryRow({
                             width={400}
                             height={featured ? 300 : 171}
                             draggable={false}
-                            style={{ objectPosition: featured ? FEATURED_POS[i] : DEFAULT_POS }}
+                            style={{ objectPosition: featured ? FEATURED_POS : DEFAULT_POS }}
                             className="h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-300 group-hover:opacity-100 md:group-hover:scale-105"
                         />
                         {i === MAX_VISIBLE - 1 && remaining > 0 && (

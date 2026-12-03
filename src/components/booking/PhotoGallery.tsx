@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage, useLocalePath } from "@/i18n/LanguageContext";
 import PhotoGalleryGrid from "./PhotoGallery/PhotoGalleryGrid";
 import PhotoLightbox from "./PhotoGallery/PhotoLightbox";
 import { photoGalleryTranslations } from "./PhotoGallery/photoGallery.constants";
@@ -12,6 +14,7 @@ interface PhotoGalleryProps {
 const PhotoGallery = ({ shows }: PhotoGalleryProps) => {
     const { lang } = useLanguage();
     const t = photoGalleryTranslations[lang];
+    const p = useLocalePath();
     const [activeSelection, setActiveSelection] = useState<PhotoSelection | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
@@ -84,6 +87,15 @@ const PhotoGallery = ({ shows }: PhotoGalleryProps) => {
                     Loading gallery...
                 </div>
             )}
+
+            <div className="mt-8 flex justify-center">
+                <Link
+                    to={p("/shows")}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-cat-orange hover:text-cat-orange"
+                >
+                    {t.viewAll} <ArrowUpRight className="h-4 w-4" />
+                </Link>
+            </div>
 
             {activeSelection !== null && currentShow && (
                 <PhotoLightbox

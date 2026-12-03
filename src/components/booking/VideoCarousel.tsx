@@ -13,14 +13,14 @@ export interface LiveVideo {
 const yt = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
 const ytFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
+// EPK spotlight: only the strongest clips from the latest show with the current line-up (Märchenbazar, Nov 2026).
 const raw = [
+    { id: "dDYpZM_cKG0", title: "FLASHBACK!", venue: "Märchenbazar, Munich" },
+    { id: "wMPE1ZkbLU0", title: "Beggin", venue: "Märchenbazar, Munich" },
+    { id: "fcyAOiCbmJY", title: "One Day I'll Feel Better", venue: "Märchenbazar, Munich" },
+    { id: "KonVf4nkNNI", title: "Can't Stop", venue: "Märchenbazar, Munich" },
+    { id: "IcRia_9I4po", title: "Dani California", venue: "Märchenbazar, Munich" },
     { id: "dWhzsrdGyko", title: "Full Show", venue: "Renazzo, Italy" },
-    { id: "k0L_bSeLRPI", title: "FLASHBACK!", venue: "Alte Utting, Munich" },
-    { id: "iqeK2wgDBOk", title: "Dani California", venue: "Shamrock, Munich" },
-    { id: "rpMnFdiqLKU", title: "Lonely Boy", venue: "Alte Utting, Munich" },
-    { id: "AM9d46YrdaM", title: "Can't Stop", venue: "Alte Utting, Munich" },
-    { id: "Y27TPa3lVqk", title: "Hard to Handle", venue: "Shamrock, Munich" },
-    { id: "edZZoAsVDcA", title: "Smooth", venue: "Alte Utting, Munich" },
 ];
 
 // Thumbnail is derived from the id, so it can never mismatch the video
