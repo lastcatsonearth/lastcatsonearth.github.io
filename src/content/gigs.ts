@@ -48,7 +48,8 @@ export const gigs: Gig[] = [
         address: { street: "Ulmer Str. 43", postalCode: "86154" },
         // Announced on the site and on bobs.de on this day
         ticketsFrom: "2026-12-01",
-        // TODO price: ask BOB'S / Antonio (no price on bobs.de yet). Google flags price + priceCurrency until set.
+        // Free entry (confirmed by Antonio, 2026-12-03)
+        price: 0,
     },
     {
         date: "2026-11-28",
