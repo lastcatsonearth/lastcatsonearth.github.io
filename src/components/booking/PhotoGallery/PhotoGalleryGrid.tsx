@@ -30,10 +30,13 @@ const GalleryRow = React.memo(function GalleryRow({
     const total = show.photos.length;
     const remaining = total - MAX_VISIBLE;
     const featured = showIdx === 0;
-    const aspect = featured ? "aspect-[4/3]" : "aspect-[7/3]";
+    // Tile height follows the viewport height so both shows fit in the snap section.
+    const aspect = featured
+        ? "h-[clamp(4.5rem,calc((100dvh-22rem)*0.55),15rem)]"
+        : "h-[clamp(3rem,calc((100dvh-22rem)*0.3),8rem)]";
 
     return (
-        <section style={rowStyle} data-show={showIdx} className="space-y-3">
+        <section style={rowStyle} data-show={showIdx} className="space-y-3 short:space-y-2">
             <header className="flex items-center justify-between border-b border-white/10 pb-2">
                 <div className="flex items-baseline gap-3">
                     <h4 className="text-base md:text-lg font-semibold tracking-wide text-white/90">
@@ -100,7 +103,7 @@ const PhotoGalleryGrid = ({ shows, translations: t, onPhotoSelect }: Props) => {
     );
 
     return (
-        <div className="space-y-10 isolate" onClick={handleClick}>
+        <div className="space-y-6 short:space-y-3 isolate" onClick={handleClick}>
             {shows.map((show, i) => (
                 <GalleryRow key={show.showTitle + i} show={show} showIdx={i} altTemplate={t.altTemplate} />
             ))}

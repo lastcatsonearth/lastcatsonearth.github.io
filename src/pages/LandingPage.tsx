@@ -1,3 +1,4 @@
+import { ytThumbProps } from "@/config/youtubeThumb";
 import { useState } from "react";
 import { ArrowUpRight, Mail, Play, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -70,8 +71,6 @@ const ui = {
     },
 } as const;
 
-const ytThumb = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
-const ytThumbFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const ytEmbed = (id: string) => `https://www.youtube.com/embed/${id}?autoplay=1`;
 
 /** Small orange label above headings. */
@@ -224,13 +223,7 @@ const LandingPage = ({ page }: { page: LandingKey }) => {
                                 aria-label={`${t.playVideo}: ${copy.video.caption}`}
                             >
                                 <img
-                                    src={ytThumb(media.videoId)}
-                                    // YouTube answers a missing maxres thumbnail with a 120×90 grey placeholder (status 200), not an error.
-                                    onLoad={(e) => { const f = ytThumbFallback(media.videoId); if (e.currentTarget.naturalWidth <= 120 && e.currentTarget.src !== f) e.currentTarget.src = f; }}
-                                    onError={(e) => {
-                                        const fallback = ytThumbFallback(media.videoId);
-                                        if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
-                                    }}
+                                    {...ytThumbProps(media.videoId)}
                                     alt={copy.video.caption}
                                     loading="lazy"
                                     className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"

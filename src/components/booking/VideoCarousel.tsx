@@ -1,3 +1,4 @@
+import { ytThumbProps } from "@/config/youtubeThumb";
 import { useState, useEffect, useRef } from "react";
 import React from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -9,9 +10,8 @@ export interface LiveVideo {
     thumbnail: string;
 }
 
-// YouTube thumbnails: HD webp first, falls back to the always-available hqdefault.jpg (see onError below).
+// YouTube thumbnails: HD first, with fallbacks handled by ytThumbProps.
 const yt = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
-const ytFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 // EPK spotlight: only the strongest clips from the latest show with the current line-up (Märchenbazar, Nov 2026).
 const raw = [
@@ -88,11 +88,11 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
     );
 
     return (
-        <section className="flex w-full flex-col items-center justify-center sm:pt-16">
-            <p className="mb-1 text-center text-xs uppercase tracking-[0.25em] text-cat-orange sm:mb-3 sm:text-sm -mt-10">
+        <section className="flex w-full flex-col items-center justify-center">
+            <p className="mb-1 text-center text-xs uppercase tracking-[0.25em] text-cat-orange sm:mb-3 sm:text-sm">
                 {t.reel}
             </p>
-            <h3 className="mb-4 text-center text-2xl font-bold tracking-wide sm:mb-8 sm:text-3xl md:text-2xl">
+            <h3 className="mb-4 text-center text-2xl font-bold tracking-wide sm:mb-8 short:sm:mb-4 sm:text-3xl md:text-2xl">
                 {t.headline}
             </h3>
 
@@ -111,24 +111,18 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleTouchEnd}
                 >
-                    <div className="mx-auto grid w-full max-w-sm grid-cols-1 justify-items-center gap-4 sm:max-w-none sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                    <div className="mx-auto grid w-full max-w-sm max-sm:xshort:max-w-[16rem] grid-cols-1 justify-items-center gap-4 sm:max-w-none sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                         {visibleVideos.map((video) => (
                             <div
                                 key={video.id}
                                 onClick={() =>
                                     onVideoSelect(`https://www.youtube.com/embed/${video.id}?autoplay=1`)
                                 }
-                                className="relative aspect-square lg:aspect-[4/5] w-full rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-1.5 cursor-pointer group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"                            >
+                                className="relative aspect-square lg:aspect-[4/5] short:lg:aspect-square xshort:lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-1.5 cursor-pointer group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"                            >
                                 <div className="absolute inset-0 z-20 m-2 rounded-2xl border border-dashed border-white/5 transition group-hover:border-cat-orange/30" />
 
                                 <img
-                                    src={video.thumbnail}
-                                    // YouTube answers a missing maxres thumbnail with a 120×90 grey placeholder (status 200), not an error.
-                                    onLoad={(e) => { const f = ytFallback(video.id); if (e.currentTarget.naturalWidth <= 120 && e.currentTarget.src !== f) e.currentTarget.src = f; }}
-                                    onError={(e) => {
-                                        const fallback = ytFallback(video.id);
-                                        if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
-                                    }}
+                                    {...ytThumbProps(video.id)}
                                     alt={`${video.title} – Last Cats on Earth live at ${video.venue}`}
                                     loading="lazy"
                                     decoding="async"

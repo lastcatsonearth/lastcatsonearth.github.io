@@ -27,10 +27,10 @@ export const bookingSpacing = {
   backLink: "mb-8 px-2",
   content: "mt-10",
   footer: "pt-12 pb-0",
-  form: "pt-8",
-  formHeading: "mb-3",
-  formIntro: "mb-5",
-  formFields: "space-y-3",
+  form: "pt-8 short:pt-0",
+  formHeading: "mb-3 xshort:mb-1",
+  formIntro: "mb-5 short:mb-3",
+  formFields: "space-y-3 short:space-y-2",
   formButton: "mt-0",
 } as const;
 

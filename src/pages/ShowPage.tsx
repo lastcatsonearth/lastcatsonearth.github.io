@@ -1,3 +1,4 @@
+import { ytThumbProps } from "@/config/youtubeThumb";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, MapPin, Play } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
@@ -48,8 +49,6 @@ const copy = {
     },
 } as const;
 
-const ytThumb = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
-const ytFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 const jsonLd = (show: Show, lang: Lang, url: string) => [
     musicEventJsonLd({
@@ -154,10 +153,7 @@ const ShowPage = () => {
                                         aria-label={`${t.play}: ${v.title}`}
                                     >
                                         <img
-                                            src={ytThumb(v.id)}
-                                            // YouTube answers a missing maxres thumbnail with a 120×90 grey placeholder (status 200), not an error.
-                                            onLoad={(e) => { const f = ytFallback(v.id); if (e.currentTarget.naturalWidth <= 120 && e.currentTarget.src !== f) e.currentTarget.src = f; }}
-                                            onError={(e) => { const f = ytFallback(v.id); if (e.currentTarget.src !== f) e.currentTarget.src = f; }}
+                                            {...ytThumbProps(v.id)}
                                             alt={`${v.title} – ${SITE_NAME} live, ${show.title}`}
                                             loading="lazy"
                                             className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"

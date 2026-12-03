@@ -1,3 +1,4 @@
+import { ytThumbProps } from "@/config/youtubeThumb";
 import { ArrowLeft, ArrowUpRight, Instagram, Play } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -217,7 +218,7 @@ const ReleasePage = () => {
                             aria-label={`${t.play}: ${release.title} – ${t.video}`}
                         >
                             <img
-                                src={`https://i.ytimg.com/vi/${release.videoId}/hqdefault.jpg`}
+                                {...ytThumbProps(release.videoId)}
                                 alt={`${release.title} – ${t.video} – ${SITE_NAME}`}
                                 loading="lazy"
                                 className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"

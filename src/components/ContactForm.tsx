@@ -107,7 +107,7 @@ const ContactForm = () => {
             </label>
             <label className={label}>
                 {t.message}
-                <textarea name="message" required rows={4} placeholder={t.messagePh} className={`${field} resize-none`} />
+                <textarea name="message" required rows={4} placeholder={t.messagePh} className={`${field} resize-none short:h-[5.5rem]`} />
             </label>
 
             {/* Honeypot: invisible to people, bots fill it in */}
