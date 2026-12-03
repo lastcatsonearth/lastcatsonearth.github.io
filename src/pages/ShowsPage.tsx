@@ -14,7 +14,7 @@ import { useLanguage, useLocalePath } from "@/i18n/LanguageContext";
 const copy = {
     de: {
         title: "Live-Shows & Konzerte | Last Cats on Earth – Rockband München",
-        description: "Nächste Show und Konzert-Archiv von Last Cats on Earth: Zamanand Festival, Alte Utting, Woodstock Party in Italien – mit Fotos und Live-Videos.",
+        description: "Nächste Show und Konzert-Archiv von Last Cats on Earth: Märchenbazar, Zamanand Festival, Alte Utting, Woodstock Party in Italien – mit Fotos und Live-Videos.",
         kicker: "Live",
         heading: "Shows.",
         intro: "Wo die Cats als Nächstes spielen – und wo sie schon gespielt haben. Jede Show mit Fotos und Videos.",
@@ -29,7 +29,7 @@ const copy = {
     },
     en: {
         title: "Live Shows & Concerts | Last Cats on Earth – Munich Rock Band",
-        description: "Next show and concert archive of Last Cats on Earth: Zamanand Festival, Alte Utting, Woodstock Party in Italy – with photos and live videos.",
+        description: "Next show and concert archive of Last Cats on Earth: Märchenbazar, Zamanand Festival, Alte Utting, Woodstock Party in Italy – with photos and live videos.",
         kicker: "Live",
         heading: "Shows.",
         intro: "Where the Cats play next – and where they've already played. Every show with photos and videos.",

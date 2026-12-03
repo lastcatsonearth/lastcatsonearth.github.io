@@ -68,7 +68,18 @@ export const shows: Show[] = [
                 "It was our first show after UNDERWATER came out, and we played the song live for you for the first time. Add our own songs, reworked covers and a tent that stayed with us until the very last song.",
             ],
         },
-        videos: [],
+        videos: [
+            { id: "dDYpZM_cKG0", title: "FLASHBACK!" },
+            { id: "IcRia_9I4po", title: "Dani California" },
+            { id: "gXhOiSOx5_c", title: "Another Round" },
+            { id: "yjRvc2yGde0", title: "Hard To Handle" },
+            { id: "aor9YtrYBT0", title: "Purple Haze + Lonely Boy" },
+            { id: "KonVf4nkNNI", title: "Can't Stop" },
+            { id: "DR3x_WbPEIo", title: "The Seed + Un Kilo" },
+            { id: "-qZmfwIbRoY", title: "Smooth" },
+            { id: "fcyAOiCbmJY", title: "One Day I'll Feel Better" },
+            { id: "wMPE1ZkbLU0", title: "Beggin" },
+        ],
     },
     {
         slug: "zamanand-festival-munich-september-2026",
@@ -152,18 +163,20 @@ export const shows: Show[] = [
         story: {
             de: [
                 "Die Alte Utting ist eines der ungewöhnlichsten Venues Münchens: ein ehemaliges Passagierschiff vom Ammersee, das auf einer alten Eisenbahnbrücke in Sendling steht.",
-                "Im Juni 2026 haben wir dort unter freiem Himmel gespielt, ganz nah am Publikum. Eigene Songs wie FLASHBACK! und Cover von den Red Hot Chili Peppers, The Black Keys und Santana – vier davon haben wir live mitgefilmt.",
+                "Im Juni 2026 haben wir dort unter freiem Himmel gespielt, ganz nah am Publikum. Eigene Songs wie FLASHBACK! und Cover von den Red Hot Chili Peppers, The Black Keys und Santana – sechs Live-Videos von dem Abend gibt es auf YouTube.",
             ],
             en: [
                 "Alte Utting is one of Munich's most unusual venues: a former Ammersee passenger ship sitting on an old railway bridge in Sendling.",
-                "In June 2026 we played there in the open air, right next to the crowd. Our own songs like FLASHBACK! plus covers by Red Hot Chili Peppers, The Black Keys and Santana – four of them filmed live.",
+                "In June 2026 we played there in the open air, right next to the crowd. Our own songs like FLASHBACK! plus covers by Red Hot Chili Peppers, The Black Keys and Santana – six live videos from that night are on YouTube.",
             ],
         },
         videos: [
+            { id: "dSZrrUxvB6U", title: "Money For Nothing + Dani California" },
             { id: "k0L_bSeLRPI", title: "FLASHBACK!" },
             { id: "rpMnFdiqLKU", title: "Lonely Boy" },
             { id: "AM9d46YrdaM", title: "Can't Stop" },
             { id: "edZZoAsVDcA", title: "Smooth" },
+            { id: "f5UjnMcHz7k", title: "Hard To Handle" },
         ],
     },
 ];
