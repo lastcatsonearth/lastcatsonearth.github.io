@@ -61,7 +61,7 @@ const VideoMarquee = () => {
                         </p>
                     </div>
 
-                    <div className="space-y-2.5 sm:space-y-4 short:sm:space-y-2.5 xshort:space-y-1.5 text-xs sm:text-sm short:sm:text-[13px] xshort:text-[11px] xshort:sm:text-xs leading-relaxed xshort:leading-snug text-white/85 sm:pt-2">
+                    <div className="max-w-[62ch] space-y-2.5 sm:space-y-4 short:sm:space-y-3 xshort:space-y-1.5 text-[13px] sm:text-base lg:text-base 2xl:text-[17px] short:sm:text-[15px] short:lg:text-base xshort:text-xs xshort:sm:text-sm xshort:lg:text-[14px] leading-relaxed sm:leading-[1.7] short:sm:leading-relaxed xshort:leading-snug xshort:lg:leading-normal text-white/90 sm:pt-2">
                         {bios[lang].map((paragraph, i, all) => (
                             <p
                                 key={i}

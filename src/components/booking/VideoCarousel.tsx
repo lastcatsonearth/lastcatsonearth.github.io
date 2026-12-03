@@ -13,22 +13,22 @@ export interface LiveVideo {
 // YouTube thumbnails: HD first, with fallbacks handled by ytThumbProps.
 const yt = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
 
-// EPK spotlight: only the strongest clips from the latest show with the current line-up (Märchenbazar, Nov 2026).
+// EPK spotlight: a mix of shows (not just the latest one), so bookers see the band across different stages.
+// Only public videos; the full archive lives on the YouTube channel (button below).
 const raw = [
-    { id: "dDYpZM_cKG0", title: "FLASHBACK!", venue: "Märchenbazar, Munich" },
-    { id: "wMPE1ZkbLU0", title: "Beggin", venue: "Märchenbazar, Munich" },
-    { id: "fcyAOiCbmJY", title: "One Day I'll Feel Better", venue: "Märchenbazar, Munich" },
-    { id: "KonVf4nkNNI", title: "Can't Stop", venue: "Märchenbazar, Munich" },
-    { id: "IcRia_9I4po", title: "Dani California", venue: "Märchenbazar, Munich" },
-    { id: "dWhzsrdGyko", title: "Full Show", venue: "Renazzo, Italy" },
+    { id: "dDYpZM_cKG0", title: "FLASHBACK!", venue: "Märchenbazar, Munich · Nov 2026" },
+    { id: "AM9d46YrdaM", title: "Can't Stop", venue: "Alte Utting, Munich · Jun 2026" },
+    { id: "dWhzsrdGyko", title: "Full Show", venue: "Woodstock Party, Renazzo · Jul 2026" },
+    { id: "wMPE1ZkbLU0", title: "Beggin", venue: "Märchenbazar, Munich · Nov 2026" },
+    { id: "edZZoAsVDcA", title: "Smooth", venue: "Alte Utting, Munich · Jun 2026" },
 ];
 
 // Thumbnail is derived from the id, so it can never mismatch the video
 export const liveVideos: LiveVideo[] = raw.map((v) => ({ ...v, thumbnail: yt(v.id) }));
 
 const translations = {
-    en: { reel: "Live Video Reels", headline: "WATCH US PLAY" },
-    de: { reel: "Live-Video-Reels", headline: "UNSERE LIVE-SHOWS" },
+    en: { reel: "Live Video Reels", headline: "WATCH US PLAY", all: "Watch all our shows on YouTube" },
+    de: { reel: "Live-Video-Reels", headline: "UNSERE LIVE-SHOWS", all: "Alle Shows auf YouTube" },
 };
 
 const getVisibleCount = () => {
@@ -161,6 +161,16 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                     ›
                 </button>
             </div>
+
+            <a
+                href="https://www.youtube.com/@lastcatsonearth/playlists"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 short:mt-3 xshort:mt-2 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-cat-orange px-5 sm:px-6 py-3 xshort:py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-white hover:text-black"
+            >
+                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+                {t.all}
+            </a>
         </section>
     );
 };
