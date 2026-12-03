@@ -28,7 +28,7 @@ export const gigs: Gig[] = [
         city: { de: "München", en: "Munich" },
         countryCode: "DE",
         time: "23:00",
-        url: "https://www.google.com/maps/search/?api=1&query=Kennedy%27s+Bar+%26+Restaurant+Sendlinger-Tor-Platz+11+M%C3%BCnchen",
+        url: "https://www.bandsintown.com/e/109236957",
         flyer: kennedysFlyer,
         organizer: { name: "Kennedy's Bar & Restaurant" },
         price: 0,
