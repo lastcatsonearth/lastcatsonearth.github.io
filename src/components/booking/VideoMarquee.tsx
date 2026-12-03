@@ -35,7 +35,7 @@ const VideoMarquee = () => {
                 {/* Colonna Sinistra: Foto visibile SOLO su desktop (hidden lg:block) */}
                 <div className="hidden lg:block lg:col-span-5 relative group">
                     <div className="absolute -inset-1 bg-gradient-to-r from-cat-orange to-amber-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500" />
-                    <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-white/20 bg-black shadow-2xl">
+                    <div className="relative mx-auto aspect-[4/5] w-full max-w-[calc((100dvh-12rem)*0.8)] rounded-2xl overflow-hidden border border-white/20 bg-black shadow-2xl">
                         <img
                             src={heroPhoto}
                             alt="Last Cats on Earth live performance"
@@ -48,12 +48,12 @@ const VideoMarquee = () => {
                 </div>
 
                 {/* Colonna Destra (o tutto schermo su mobile): Press Kit & Bio */}
-                <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+                <div className="lg:col-span-7 space-y-4 sm:space-y-6 short:sm:space-y-4 xshort:space-y-3">
                     <div className="border-l-4 border-cat-orange pl-5 sm:pl-6 space-y-2">
                         <p className="text-[10px] font-black uppercase tracking-[0.3em] text-cat-orange">
                             {t.subHeading}
                         </p>
-                        <h2 className="text-2xl sm:text-5xl font-black uppercase tracking-tight leading-none text-white">
+                        <h2 className="text-2xl sm:text-5xl short:sm:text-4xl xshort:sm:text-3xl font-black uppercase tracking-tight leading-none text-white">
                             {t.bioHeading}
                         </h2>
                         <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-white/70">
@@ -61,11 +61,11 @@ const VideoMarquee = () => {
                         </p>
                     </div>
 
-                    <div className="space-y-2.5 sm:space-y-4 text-xs sm:text-sm leading-relaxed text-white/85 sm:pt-2">
+                    <div className="space-y-2.5 sm:space-y-4 short:sm:space-y-2.5 xshort:space-y-1.5 text-xs sm:text-sm short:sm:text-[13px] xshort:text-[11px] xshort:sm:text-xs leading-relaxed xshort:leading-snug text-white/85 sm:pt-2">
                         {bios[lang].map((paragraph, i, all) => (
                             <p
                                 key={i}
-                                className={`border-t border-white/10 pt-2.5 sm:pt-3${i === all.length - 1 ? " text-cat-orange font-bold" : ""}`}
+                                className={`border-t border-white/10 pt-2.5 sm:pt-3 short:sm:pt-2.5 xshort:pt-1.5${i === all.length - 1 ? " text-cat-orange font-bold" : ""}`}
                             >
                                 {highlight(paragraph)}
                             </p>

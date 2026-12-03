@@ -65,11 +65,11 @@ const PhotoGallery = ({ shows }: PhotoGalleryProps) => {
     }, [activeSelection, currentShow, moveSelection]);
 
     return (
-        <section className="pt-12 pb-6">
+        <section>
             <p className="text-cat-orange uppercase tracking-[0.25em] text-xs mb-2 text-center">
                 {t.category}
             </p>
-            <h3 className="text-2xl md:text-3xl font-bold text-center mb-10 tracking-wide">
+            <h3 className="text-2xl md:text-3xl font-bold text-center mb-6 short:mb-3 tracking-wide">
                 {t.headline}
             </h3>
 
@@ -83,12 +83,12 @@ const PhotoGallery = ({ shows }: PhotoGalleryProps) => {
                     }}
                 />
             ) : (
-                <div className="h-64 flex items-center justify-center text-white/30 text-xs uppercase tracking-widest">
+                <div className="h-48 flex items-center justify-center text-white/30 text-xs uppercase tracking-widest">
                     Loading gallery...
                 </div>
             )}
 
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 short:mt-3 flex justify-center">
                 <Link
                     to={p("/shows")}
                     className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-cat-orange hover:text-cat-orange"

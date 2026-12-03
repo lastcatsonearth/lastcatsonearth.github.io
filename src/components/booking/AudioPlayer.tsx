@@ -101,7 +101,7 @@ const SinglePlayer = ({
 
     return (
         <div className="text-center w-full">
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-4 sm:p-5 md:p-7 backdrop-blur-md shadow-2xl relative group w-full min-w-0 mx-auto">
+            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-4 sm:p-5 md:p-7 short:md:p-5 backdrop-blur-md shadow-2xl relative group w-full min-w-0 mx-auto">
                 <div className="absolute inset-0 border border-dashed border-white/5 rounded-2xl m-1 pointer-events-none group-hover:border-cat-orange/20 transition-colors" />
 
                 <audio
@@ -120,7 +120,7 @@ const SinglePlayer = ({
                 />
 
                 {/* Cover with optional Mobile Controls Overlay */}
-                <div className="relative aspect-square w-full max-w-60 mx-auto rounded-lg overflow-hidden shadow-lg border border-white/10">
+                <div className="relative aspect-square w-full max-w-60 short:max-w-44 xshort:max-w-32 mx-auto rounded-lg overflow-hidden shadow-lg border border-white/10">
                     <img
                         src={track.coverSrc}
                         alt={`${track.title} ${t.altTemplate}`}
@@ -158,7 +158,7 @@ const SinglePlayer = ({
                 </div>
 
                 {/* Song information */}
-                <div className="relative z-10 mt-6 mb-5 min-w-0">
+                <div className="relative z-10 mt-6 mb-5 short:mt-3 short:mb-3 min-w-0">
                     <div className="flex items-center justify-center gap-2 min-w-0">
                         <h3 className="text-lg sm:text-xl font-bold tracking-widest uppercase truncate">
                             {track.slug ? (
@@ -291,9 +291,9 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
     };
 
     return (
-        <section className={compact ? "w-full" : "pt-24 pb-20"}>
+        <section className="w-full">
             {!compact && (
-                <p className="text-cat-orange uppercase tracking-[0.3em] text-sm text-center mb-12">
+                <p className="text-cat-orange uppercase tracking-[0.3em] text-sm text-center mb-8 short:mb-4">
                     {t.category}
                 </p>
             )}
@@ -365,7 +365,7 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                         </div>
                     ))}
                 </div>
-                <div className="mt-6 text-center">
+                <div className="mt-6 short:mt-3 text-center">
                     <Link to={p("/music")} className="inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 transition hover:border-cat-orange hover:text-cat-orange">
                         {t.allMusic} →
                     </Link>
@@ -375,4 +375,4 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
     );
 };
 
-export default AudioPlayer;
+export default AudioPlayer;

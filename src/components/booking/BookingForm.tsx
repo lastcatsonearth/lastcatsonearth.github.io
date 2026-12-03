@@ -34,7 +34,7 @@ const BookingForm = () => {
                 {t.headline}
             </h3>
 
-            <p className={`text-xs sm:text-sm text-white/50 tracking-wide mb-4`}>
+            <p className={`text-xs sm:text-sm text-white/50 tracking-wide mb-4 xshort:mb-2 xshort:sm:hidden`}>
                 {t.subheading}
             </p>
 

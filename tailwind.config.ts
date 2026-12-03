@@ -8,6 +8,9 @@ export default {
       screens: {
         // Phones held sideways: wide but very little height. Use as `phone-landscape:…`
         "phone-landscape": { raw: "(orientation: landscape) and (max-height: 550px)" },
+        // Laptops and phones with little vertical space: EPK snap sections must still fit.
+        short: { raw: "(max-height: 820px)" },
+        xshort: { raw: "(max-height: 680px)" },
       },
       fontFamily: {
         sans: ["Montserrat", "sans-serif"],
