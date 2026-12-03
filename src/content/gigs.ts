@@ -3,6 +3,7 @@
 import type { Lang } from "@/i18n/LanguageContext";
 import type { EventDetails } from "@/content/eventSchema";
 import maerchenbazarFlyer from "@/assets/flyers/maerchenbazar-2026-11-28.webp";
+import kennedysFlyer from "@/assets/flyers/kennedys-2026-12-08.webp";
 
 export type Gig = EventDetails & {
     /** YYYY-MM-DD */
@@ -28,6 +29,7 @@ export const gigs: Gig[] = [
         countryCode: "DE",
         time: "23:00",
         url: "https://www.google.com/maps/search/?api=1&query=Kennedy%27s+Bar+%26+Restaurant+Sendlinger-Tor-Platz+11+M%C3%BCnchen",
+        flyer: kennedysFlyer,
         organizer: { name: "Kennedy's Bar & Restaurant" },
         price: 0,
     },
