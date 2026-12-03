@@ -5,8 +5,8 @@ import { musicEventJsonLd } from "@/content/eventSchema";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const copy = {
-    de: { kicker: "Nächste Show", more: "Weitere Show", cta: "Infos & Tickets" },
-    en: { kicker: "Next show", more: "Also coming up", cta: "Info & tickets" },
+    de: { kicker: "Nächste Show", more: "Weitere Show", cta: "Infos & Tickets", free: "Eintritt frei" },
+    en: { kicker: "Next show", more: "Also coming up", cta: "Info & tickets", free: "Free entry" },
 } as const;
 
 /** schema.org MusicEvent for every upcoming gig (Google can show these as event results). */
@@ -50,6 +50,7 @@ const NextShow = () => {
                         <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-black/70">
                             <MapPin className="h-4 w-4" /> {next.venue} · {next.city[lang]}
                         </p>
+                        {next.price === 0 && <p className="mt-1 text-sm font-black uppercase tracking-wider">{t.free}</p>}
                     </div>
                     <a
                         href={next.url}

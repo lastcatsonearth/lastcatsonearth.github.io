@@ -61,6 +61,7 @@ export const musicEventJsonLd = (e: EventInput) => {
         },
         image: e.image.startsWith("http") ? e.image : `${SITE_URL}${e.image}`,
         url: e.url,
+        ...(e.price === 0 && { isAccessibleForFree: true }),
         offers: {
             "@type": "Offer",
             url: e.ticketUrl ?? e.url,
