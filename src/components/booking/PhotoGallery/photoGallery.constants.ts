@@ -4,7 +4,7 @@ export const photoGalleryTranslations: Record<"en" | "de", PhotoGalleryTranslati
     en: {
         category: "Photos",
         headline: "FROM THE SHOWS",
-        viewAll: "View all photos",
+        viewAll: "All shows & photos",
         altTemplate: "Stage action photo",
         lightboxAlt: "Expanded shot",
         counterTemplate: "of",
@@ -13,7 +13,7 @@ export const photoGalleryTranslations: Record<"en" | "de", PhotoGalleryTranslati
     de: {
         category: "Fotos",
         headline: "VON DEN SHOWS",
-        viewAll: "Alle Fotos ansehen",
+        viewAll: "Alle Shows & Fotos",
         altTemplate: "Konzertfoto",
         lightboxAlt: "Vergrößerte Ansicht",
         counterTemplate: "von",

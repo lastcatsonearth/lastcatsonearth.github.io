@@ -78,7 +78,7 @@ export const landingMedia: Record<LandingKey, LandingMedia> = {
             { src: zamanand5, alt: "Sänger Tony von Last Cats on Earth im blauen Bühnenlicht" },
             { src: zamanand13, alt: "Gitarrist Alessandro beim Solo auf dem Zamanand Festival" },
         ],
-        videoId: "k0L_bSeLRPI",
+        videoId: "dDYpZM_cKG0",
         lineup: true,
     },
     live: {
@@ -95,7 +95,7 @@ export const landingMedia: Record<LandingKey, LandingMedia> = {
             { src: renazzo6, alt: "Sänger Tony mitten in der Show, nah am Publikum" },
             { src: renazzo4, alt: "Last Cats on Earth mit Gastsängerin unter grünem Bühnenlicht" },
         ],
-        videoId: "AM9d46YrdaM",
+        videoId: "KonVf4nkNNI",
         setlist: true,
     },
     cover: {
@@ -104,7 +104,7 @@ export const landingMedia: Record<LandingKey, LandingMedia> = {
             { src: utting2, alt: "Last Cats on Earth spielen in der Alten Utting in München" },
             { src: utting3, alt: "Gitarrist und Sänger von Last Cats on Earth mitten im Publikum" },
         ],
-        videoId: "iqeK2wgDBOk",
+        videoId: "IcRia_9I4po",
         setlist: true,
     },
     corporate: {
@@ -113,7 +113,7 @@ export const landingMedia: Record<LandingKey, LandingMedia> = {
             { src: utting4, alt: "Band und Gäste ganz nah beieinander bei einem Event in München" },
             { src: zamanand21, alt: "Last Cats on Earth verbeugen sich nach der Show" },
         ],
-        videoId: "edZZoAsVDcA",
+        videoId: "-qZmfwIbRoY",
         setlist: true,
     },
 };
@@ -194,7 +194,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Funk trifft Rock", text: "Riffs, Grooves, Rap-Parts und Hooks zum Mitsingen. Kein Song klingt wie der davor." },
                 { title: "Direkt am Publikum", text: "Wir spielen nicht vor den Leuten, sondern mit ihnen. Jede Show ist ein bisschen anders." },
             ],
-            video: { heading: "So klingt das live.", caption: "FLASHBACK! – live in der Alten Utting, München" },
+            video: { heading: "So klingt das live.", caption: "FLASHBACK! – live im Märchenbazar, München" },
             faq: [
                 { q: "Was für Musik macht Last Cats on Earth?", a: "Funk Rock und Alternative Rock mit Einflüssen aus Hard Rock, Rap und Pop-Rock – eigene Songs und neu interpretierte Cover." },
                 faqShared.de.mix,
@@ -229,7 +229,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Funk meets rock", text: "Riffs, grooves, rap parts and sing-along hooks. No song sounds like the one before." },
                 { title: "Right in the crowd", text: "We don't play at people, we play with them. Every show is a little different." },
             ],
-            video: { heading: "This is what it sounds like live.", caption: "FLASHBACK! – live at Alte Utting, Munich" },
+            video: { heading: "This is what it sounds like live.", caption: "FLASHBACK! – live at Märchenbazar, Munich" },
             faq: [
                 { q: "What kind of music does Last Cats on Earth play?", a: "Funk rock and alternative rock with hard rock, rap and pop-rock influences – original songs and reworked covers." },
                 faqShared.en.mix,
@@ -342,7 +342,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Setlist nach Wunsch", text: "Nur Hits, Mischung oder unsere eigenen Songs – ihr entscheidet." },
                 { title: "Nah dran", text: "Wir spielen mitten in eurer Party, nicht über sie hinweg." },
             ],
-            video: { heading: "Party-Energie, live.", caption: "Can't Stop (Red Hot Chili Peppers) – live in der Alten Utting" },
+            video: { heading: "Party-Energie, live.", caption: "Can't Stop (Red Hot Chili Peppers) – live im Märchenbazar, München" },
             setlist: { heading: "Ein Blick auf die Setlist", intro: "Ein paar Songs, die bei uns regelmäßig laufen – die komplette Setlist bauen wir für euren Abend." },
             faq: [
                 { q: "Für welche Partys kann man euch buchen?", a: "Geburtstage, Jubiläen, Sommerfeste, Vereins- und Abschlussfeiern, Gartenpartys – überall, wo gefeiert wird und Live-Musik mehr sein soll als Hintergrund." },
@@ -378,7 +378,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Your setlist", text: "Hits only, a mix, or our own songs – your call." },
                 { title: "Up close", text: "We play right in the middle of your party, not over it." },
             ],
-            video: { heading: "Party energy, live.", caption: "Can't Stop (Red Hot Chili Peppers) – live at Alte Utting" },
+            video: { heading: "Party energy, live.", caption: "Can't Stop (Red Hot Chili Peppers) – live at Märchenbazar, Munich" },
             setlist: { heading: "A peek at the setlist", intro: "A few songs we play a lot – the full setlist gets built around your night." },
             faq: [
                 { q: "What kind of parties can I book you for?", a: "Birthdays, anniversaries, summer parties, club and graduation parties, garden parties – anywhere people celebrate and live music should be more than background." },
@@ -418,7 +418,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Rock bis Funk", text: "Vom Gitarren-Riff bis zum Slap-Groove – die Setlist hat Tempo." },
                 { title: "Plus eigene Songs", text: "Wenn ihr wollt, mischen wir NEVER STOP und FLASHBACK! dazu." },
             ],
-            video: { heading: "Hört selbst.", caption: "Dani California (Red Hot Chili Peppers) – live im Shamrock, München" },
+            video: { heading: "Hört selbst.", caption: "Dani California (Red Hot Chili Peppers) – live im Märchenbazar, München" },
             setlist: { heading: "Aus unserem Cover-Repertoire", intro: "Ein Auszug – live auf YouTube zu sehen. Das Repertoire wächst, und Wünsche sprechen wir gern ab." },
             faq: [
                 { q: "Welche Songs spielt ihr als Coverband?", a: "Vor allem Rock und Funk – zum Beispiel Dani California und Can't Stop von den Red Hot Chili Peppers, Lonely Boy von The Black Keys, Hard to Handle und Smooth. Die Setlist stellen wir für euren Anlass zusammen." },
@@ -454,7 +454,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Rock to funk", text: "From guitar riffs to slap grooves – the setlist keeps moving." },
                 { title: "Plus originals", text: "If you like, we mix in NEVER STOP and FLASHBACK!." },
             ],
-            video: { heading: "Hear for yourself.", caption: "Dani California (Red Hot Chili Peppers) – live at Shamrock, Munich" },
+            video: { heading: "Hear for yourself.", caption: "Dani California (Red Hot Chili Peppers) – live at Märchenbazar, Munich" },
             setlist: { heading: "From our cover repertoire", intro: "A selection – you can watch them live on YouTube. The repertoire keeps growing, and we're happy to talk about requests." },
             faq: [
                 { q: "What songs do you play as a cover band?", a: "Mostly rock and funk – for example Dani California and Can't Stop by Red Hot Chili Peppers, Lonely Boy by The Black Keys, Hard to Handle and Smooth. We build the setlist for your occasion." },
@@ -494,7 +494,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "Für alle Altersgruppen", text: "Klassiker von Santana bis Red Hot Chili Peppers – da singt auch die Chefetage mit." },
                 { title: "Ein Ansprechpartner", text: "Direkte Absprache mit der Band zu Setlist, Technik und Timing." },
             ],
-            video: { heading: "Smooth – im wahrsten Sinne.", caption: "Smooth (Santana) – live in der Alten Utting, München" },
+            video: { heading: "Smooth – im wahrsten Sinne.", caption: "Smooth (Santana) – live im Märchenbazar, München" },
             setlist: { heading: "Songs, die auf Firmenfeiern funktionieren", intro: "Ein Auszug aus dem Repertoire – die Setlist stimmen wir auf euer Publikum ab." },
             faq: [
                 { q: "Spielt ihr auf Sommerfesten und Weihnachtsfeiern?", a: "Ja – Sommerfeste, Weihnachtsfeiern, Firmenjubiläen, Teamevents und Kundenabende. Wir sind nicht die klassische Business-Band, und genau das schätzen viele Teams." },
@@ -530,7 +530,7 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
                 { title: "For all ages", text: "Classics from Santana to Red Hot Chili Peppers – even management sings along." },
                 { title: "One contact", text: "Talk directly to the band about setlist, tech and timing." },
             ],
-            video: { heading: "Smooth – literally.", caption: "Smooth (Santana) – live at Alte Utting, Munich" },
+            video: { heading: "Smooth – literally.", caption: "Smooth (Santana) – live at Märchenbazar, Munich" },
             setlist: { heading: "Songs that work at company parties", intro: "A selection from our repertoire – we tune the setlist to your crowd." },
             faq: [
                 { q: "Do you play summer parties and Christmas parties?", a: "Yes – summer parties, Christmas parties, company anniversaries, team events and client evenings. We're not the classic business band, and that's exactly what many teams like." },
@@ -546,14 +546,16 @@ export const landingCopy: Record<LandingKey, Record<Lang, LandingCopy>> = {
 
 /** Songs we have live on YouTube – used for the setlist block. */
 export const setlist: { title: string; artist: string; videoId?: string }[] = [
-    { title: "Dani California", artist: "Red Hot Chili Peppers", videoId: "iqeK2wgDBOk" },
-    { title: "Can't Stop", artist: "Red Hot Chili Peppers", videoId: "AM9d46YrdaM" },
-    { title: "Lonely Boy", artist: "The Black Keys", videoId: "rpMnFdiqLKU" },
-    { title: "Hard to Handle", artist: "The Black Crowes", videoId: "Y27TPa3lVqk" },
-    { title: "Smooth", artist: "Santana", videoId: "edZZoAsVDcA" },
+    { title: "Dani California", artist: "Red Hot Chili Peppers", videoId: "IcRia_9I4po" },
+    { title: "Can't Stop", artist: "Red Hot Chili Peppers", videoId: "KonVf4nkNNI" },
+    { title: "Beggin", artist: "Måneskin", videoId: "wMPE1ZkbLU0" },
+    { title: "Purple Haze + Lonely Boy", artist: "Jimi Hendrix / The Black Keys", videoId: "aor9YtrYBT0" },
+    { title: "Hard to Handle", artist: "The Black Crowes", videoId: "yjRvc2yGde0" },
+    { title: "Smooth", artist: "Santana", videoId: "-qZmfwIbRoY" },
     { title: "NEVER STOP", artist: "Last Cats on Earth" },
-    { title: "FLASHBACK!", artist: "Last Cats on Earth", videoId: "k0L_bSeLRPI" },
+    { title: "FLASHBACK!", artist: "Last Cats on Earth", videoId: "dDYpZM_cKG0" },
+    { title: "One Day I'll Feel Better", artist: "Last Cats on Earth", videoId: "fcyAOiCbmJY" },
 ];
 
 /** Venues for the ticker under the hero. */
-export const venues = ["Zamanand Festival · München", "Alte Utting · München", "Shamrock · München", "Woodstock Party · Renazzo (IT)"];
+export const venues = ["Märchenbazar · München", "Zamanand Festival · München", "Alte Utting · München", "Shamrock · München", "Woodstock Party · Renazzo (IT)"];

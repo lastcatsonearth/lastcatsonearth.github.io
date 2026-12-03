@@ -6,6 +6,9 @@ import VideoMarquee from "./VideoMarquee";
 import Footer from "@/components/Footer";
 import starsBg from "@/assets/stars_background.webp";
 import { galleryShows } from "./bookingData";
+
+// EPK shows only the last 2 shows with photos (latest one bigger); the rest lives in /shows.
+const epkGalleryShows = galleryShows.filter((s) => s.photos.length > 0).slice(0, 2);
 import BookingHeader from "./BookingHeader";
 import { PressDownloads } from "./PressKit";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -37,7 +40,7 @@ const BookingSections = ({ onVideoSelect }: { onVideoSelect: (url: string | null
                 </section>
 
                 <section id="photos" className="h-dvh phone-landscape:h-auto phone-landscape:pt-6 phone-landscape:pb-6 w-full snap-start snap-always flex flex-col [justify-content:safe_center] items-center px-4 sm:px-8 pt-16 sm:pt-20 touch-pan-y overflow-hidden phone-landscape:overflow-visible">                    <div className="w-full max-w-6xl mx-auto py-4 sm:py-10">
-                    <PhotoGallery shows={galleryShows} />
+                    <PhotoGallery shows={epkGalleryShows} />
                 </div>
                 </section>
 
