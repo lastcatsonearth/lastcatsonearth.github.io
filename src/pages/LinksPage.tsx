@@ -28,6 +28,7 @@ const copy = {
     book: "Book the band",
     bookSub: "Send a booking request in one minute",
     nextShow: "Next show",
+    alsoLive: "Also live",
     latestRelease: "Latest release",
     listenNow: "Listen now",
     newSingle: "New single",
@@ -48,6 +49,7 @@ const copy = {
     book: "Die Band buchen",
     bookSub: "Booking-Anfrage in einer Minute",
     nextShow: "Nächste Show",
+    alsoLive: "Auch live",
     latestRelease: "Neuester Release",
     listenNow: "Jetzt anhören",
     newSingle: "Neue Single",
@@ -106,7 +108,7 @@ const LinksPage = () => {
   const { lang } = useLanguage();
   const p = useLocalePath();
   const t = copy[lang];
-  const next = upcomingGigs()[0];
+  const nextGigs = upcomingGigs().slice(0, 2);
   const releaseCountdown = useReleaseCountdown(latestRelease.releaseAt);
   const releaseDay = new Date(latestRelease.releaseAt).toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
 
@@ -141,6 +143,22 @@ const LinksPage = () => {
           </div>
         </header>
 
+        {nextGigs.length > 0 && (
+          <ul className="mt-3 space-y-2.5">
+            {nextGigs.map((gig, i) => (
+              <li key={gig.date}>
+                <FeatureRow
+                  tag={i === 0 ? t.nextShow : t.alsoLive}
+                  title={`${formatGigDate(gig.date, lang, { day: "numeric", month: "short" })} · ${gig.venue}, ${gig.city[lang]}`}
+                  image={gig.flyer ? <img src={gig.flyer} alt="" className="h-full w-full object-cover object-top" /> : <span className="h-full w-full bg-cat-orange" />}
+                  href={gig.url}
+                  external
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+
         <Link
           to={p("/contact")}
           className="group mt-3 flex items-center justify-between rounded-2xl bg-cat-orange px-5 py-4 text-black transition hover:bg-white"
@@ -153,17 +171,6 @@ const LinksPage = () => {
         </Link>
 
         <ul className="mt-3 space-y-2.5">
-          {next && (
-            <li>
-              <FeatureRow
-                tag={t.nextShow}
-                title={`${next.title} · ${formatGigDate(next.date, lang, { day: "numeric", month: "short" })}`}
-                image={next.flyer ? <img src={next.flyer} alt="" className="h-full w-full object-cover object-top" /> : <span className="h-full w-full bg-cat-orange" />}
-                href={next.url}
-                external
-              />
-            </li>
-          )}
           <li>
             <FeatureRow
               tag={releaseCountdown.released ? t.latestRelease : t.newSingle}
