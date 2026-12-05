@@ -96,7 +96,7 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                 {t.headline}
             </h3>
 
-            <div className="relative flex w-full max-w-5xl items-center justify-center px-11 sm:px-12">
+            <div className="relative flex w-full max-w-6xl items-center justify-center px-11 sm:px-12">
                 <button
                     onClick={prev}
                     className="absolute left-0 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80"
@@ -118,10 +118,8 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                                 onClick={() =>
                                     onVideoSelect(`https://www.youtube.com/embed/${video.id}?autoplay=1`)
                                 }
-                                className="relative flex w-full flex-col rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-1.5 cursor-pointer group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"
+                                className="relative flex w-full flex-col rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 p-1.5 cursor-pointer hover:border-cat-orange/40 group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"
                             >
-                                <div className="pointer-events-none absolute inset-0 z-20 m-1 rounded-2xl border border-dashed border-white/5 transition group-hover:border-cat-orange/30" />
-
                                 {/* The thumbnail carries its own title text: show it whole (16:9, no crop, no overlay). */}
                                 <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
                                     <img
