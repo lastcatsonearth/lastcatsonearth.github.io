@@ -28,7 +28,8 @@ const tracks: Track[] = releases.map((r) => ({
     artist: "Last Cats on Earth",
     releaseAt: r.releaseAt,
     slug: r.slug,
-    spotifyUrl: r.links.find((l) => l.label === "Spotify" && l.href.includes("/track/"))?.href,
+    // Any Spotify link (track or single/album page): the icon must show as soon as the song is on Spotify.
+    spotifyUrl: r.links.find((l) => l.label === "Spotify")?.href,
 }));
 
 const translations = {
@@ -57,11 +58,14 @@ const SinglePlayer = ({
     onPrev,
     onNext,
     showControls = false,
+    large = false,
 }: {
     track: Track;
     onPrev?: () => void;
     onNext?: () => void;
     showControls?: boolean;
+    /** Home page: bigger cover on tall desktop screens so the card matches the text column. */
+    large?: boolean;
 }) => {
     const { lang } = useLanguage();
     const p = useLocalePath();
@@ -120,7 +124,7 @@ const SinglePlayer = ({
                 />
 
                 {/* Cover with optional Mobile Controls Overlay */}
-                <div className="relative aspect-square w-full max-w-60 short:max-w-44 xshort:max-w-32 mx-auto rounded-lg overflow-hidden shadow-lg border border-white/10">
+                <div className={`relative aspect-square w-full max-w-60 short:max-w-44 xshort:max-w-32 ${large ? "[@media(min-width:1024px)_and_(min-height:821px)]:max-w-[22rem]" : ""} mx-auto rounded-lg overflow-hidden shadow-lg border border-white/10`}>
                     <img
                         src={track.coverSrc}
                         alt={`${track.title} ${t.altTemplate}`}
@@ -189,7 +193,7 @@ const SinglePlayer = ({
                 </div>
 
                 {/* Fixed player area */}
-                <div className="h-10 w-full max-w-60 mx-auto relative z-10">
+                <div className={`h-10 w-full max-w-60 ${large ? "[@media(min-width:1024px)_and_(min-height:821px)]:max-w-[22rem]" : ""} mx-auto relative z-10`}>
                     {released ? (
                         <div className="h-full rounded-full bg-black/50 border border-white/5 px-3 backdrop-blur-sm flex items-center gap-2">
                             <button
@@ -304,13 +308,14 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleTouchEnd}
-                    className="mx-auto max-w-sm touch-pan-y"
+                    className="mx-auto max-w-sm [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[26rem] touch-pan-y"
                 >
                     <SinglePlayer
                         track={tracks[mobileTrackIndex]}
                         onPrev={handlePrev}
                         onNext={handleNext}
                         showControls
+                        large
                     />
                     <div className="mt-4 flex justify-center gap-2">
                         {tracks.map((track, idx) => (
@@ -337,6 +342,7 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                         onPrev={handlePrev}
                         onNext={handleNext}
                         showControls
+                        large
                     />
                 </div>
 

@@ -203,7 +203,7 @@ const LandingPage = ({ page }: { page: LandingKey }) => {
                         {copy.points.map((point, i) => (
                             <li key={point.title} className="bg-black p-7 sm:p-8">
                                 <span className="text-5xl font-black text-transparent [-webkit-text-stroke:1.5px_#D34303]">0{i + 1}</span>
-                                <h3 className="mt-4 text-lg font-black uppercase tracking-wide">{point.title}</h3>
+                                <h3 className="mt-4 text-base font-black uppercase tracking-wide hyphens-auto lg:text-lg">{point.title}</h3>
                                 <p className="mt-2 text-sm leading-7 text-white/60">{point.text}</p>
                             </li>
                         ))}
@@ -226,11 +226,12 @@ const LandingPage = ({ page }: { page: LandingKey }) => {
                                     {...ytThumbProps(media.videoId)}
                                     alt={copy.video.caption}
                                     loading="lazy"
-                                    className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                 />
-                                <span className="absolute inset-0 flex items-center justify-center">
-                                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-cat-orange text-black shadow-2xl shadow-cat-orange/40 transition group-hover:scale-110 sm:h-20 sm:w-20">
-                                        <Play className="ml-1 h-7 w-7 fill-current" />
+                                {/* Small play button in the corner, so it does not cover the thumbnail's own title. */}
+                                <span className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4">
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cat-orange text-black shadow-2xl shadow-cat-orange/40 transition group-hover:scale-110 sm:h-12 sm:w-12">
+                                        <Play className="ml-0.5 h-5 w-5 fill-current" />
                                     </span>
                                 </span>
                             </button>
