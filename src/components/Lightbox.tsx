@@ -1,3 +1,4 @@
+import { NAV_BTN } from "@/components/ui/CarouselNav";
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -33,7 +34,7 @@ const Lightbox = ({
         };
     });
 
-    const btn = "absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/60 p-3 text-white transition hover:bg-cat-orange hover:text-black";
+    const btn = `absolute top-1/2 z-10 -translate-y-1/2 ${NAV_BTN}`;
 
     return (
         <div
@@ -54,7 +55,7 @@ const Lightbox = ({
                 <X className="h-6 w-6" />
             </button>
             <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className={`${btn} left-3`} aria-label="Previous photo">
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4" />
             </button>
             <img
                 src={photos[index]}
@@ -63,7 +64,7 @@ const Lightbox = ({
                 className="max-h-[calc(100dvh-5rem)] max-w-full rounded-xl object-contain"
             />
             <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className={`${btn} right-3`} aria-label="Next photo">
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4" />
             </button>
             <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-bold tracking-[0.2em] text-white/60">
                 {index + 1} / {photos.length}
