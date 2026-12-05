@@ -30,7 +30,7 @@ const BookingSections = ({ onVideoSelect }: { onVideoSelect: (url: string | null
                 </section>
 
                 <section id="videos" className={SNAP_SECTION}>
-                    <div className="mx-auto w-full max-w-5xl">
+                    <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl">
                         <VideoCarousel onVideoSelect={onVideoSelect} />
                     </div>
                 </section>

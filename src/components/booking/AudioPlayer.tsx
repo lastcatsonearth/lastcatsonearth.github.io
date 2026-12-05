@@ -53,20 +53,7 @@ const translations = {
     },
 };
 
-const SinglePlayer = ({
-    track,
-    onPrev,
-    onNext,
-    showControls = false,
-    large = false,
-}: {
-    track: Track;
-    onPrev?: () => void;
-    onNext?: () => void;
-    showControls?: boolean;
-    /** Home page: bigger cover on tall desktop screens so the card matches the text column. */
-    large?: boolean;
-}) => {
+const SinglePlayer = ({ track }: { track: Track }) => {
     const { lang } = useLanguage();
     const p = useLocalePath();
     const t = translations[lang];
@@ -105,9 +92,7 @@ const SinglePlayer = ({
 
     return (
         <div className="text-center w-full">
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-4 sm:p-5 md:p-7 short:md:p-5 backdrop-blur-md shadow-2xl relative group w-full min-w-0 mx-auto">
-                <div className="absolute inset-0 border border-dashed border-white/5 rounded-2xl m-1 pointer-events-none group-hover:border-cat-orange/20 transition-colors" />
-
+            <div className="relative w-full min-w-0 mx-auto rounded-3xl border border-white/10 bg-white/[0.03] p-3 shadow-2xl backdrop-blur-md">
                 <audio
                     ref={audioRef}
                     src={released ? track.src : undefined}
@@ -123,14 +108,14 @@ const SinglePlayer = ({
                     }}
                 />
 
-                {/* Cover with optional Mobile Controls Overlay */}
-                <div className={`relative aspect-square w-full max-w-60 short:max-w-44 xshort:max-w-32 ${large ? "[@media(min-width:1024px)_and_(min-height:821px)]:max-w-[22rem]" : ""} mx-auto rounded-lg overflow-hidden shadow-lg border border-white/10`}>
+                {/* Cover fills the card: no controls on top of the artwork. */}
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white/5">
                     <img
                         src={track.coverSrc}
                         alt={`${track.title} ${t.altTemplate}`}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover"
                     />
 
                     {!released && (
@@ -140,31 +125,12 @@ const SinglePlayer = ({
                             </span>
                         </div>
                     )}
-
-                    {showControls && (
-                        <>
-                            <button
-                                onClick={onPrev}
-                                className="absolute left-2 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors border border-white/10"
-                                aria-label="Previous Track"
-                            >
-                                <FaChevronLeft size={14} />
-                            </button>
-                            <button
-                                onClick={onNext}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors border border-white/10"
-                                aria-label="Next Track"
-                            >
-                                <FaChevronRight size={14} />
-                            </button>
-                        </>
-                    )}
                 </div>
 
-                {/* Song information */}
-                <div className="relative z-10 mt-6 mb-5 short:mt-3 short:mb-3 min-w-0">
-                    <div className="flex items-center justify-center gap-2 min-w-0">
-                        <h3 className="text-lg sm:text-xl font-bold tracking-widest uppercase truncate">
+                {/* Song information: title + artist left, Spotify right */}
+                <div className="relative z-10 flex items-center gap-3 px-1 pt-4 pb-3 short:pt-2.5 short:pb-2 text-left min-w-0">
+                    <div className="min-w-0 flex-1">
+                        <h3 className="text-lg sm:text-xl font-black tracking-wider uppercase truncate leading-tight">
                             {track.slug ? (
                                 <Link to={p(`/music/${track.slug}`)} className="hover:text-cat-orange transition-colors">
                                     {track.title}
@@ -174,6 +140,10 @@ const SinglePlayer = ({
                             )}
                         </h3>
 
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-white/45 mt-1 truncate">
+                            {track.artist}
+                        </p>
+                    </div>
                         {track.spotifyUrl && (
                             <a
                                 href={track.spotifyUrl}
@@ -182,20 +152,15 @@ const SinglePlayer = ({
                                 className="text-green-500 hover:text-green-400 transition-colors flex-shrink-0"
                                 aria-label={t.spotify}
                             >
-                                <FaSpotify size={20} />
+                                <FaSpotify size={26} />
                             </a>
                         )}
-                    </div>
-
-                    <p className="text-xs text-white/45 tracking-wider mt-1">
-                        {track.artist}
-                    </p>
                 </div>
 
                 {/* Fixed player area */}
-                <div className={`h-10 w-full max-w-60 ${large ? "[@media(min-width:1024px)_and_(min-height:821px)]:max-w-[22rem]" : ""} mx-auto relative z-10`}>
+                <div className="h-11 w-full relative z-10">
                     {released ? (
-                        <div className="h-full rounded-full bg-black/50 border border-white/5 px-3 backdrop-blur-sm flex items-center gap-2">
+                        <div className="h-full rounded-full bg-black/50 border border-white/5 pl-1.5 pr-4 backdrop-blur-sm flex items-center gap-3">
                             <button
                                 onClick={togglePlay}
                                 className="w-8 h-8 rounded-full bg-cat-orange text-black flex items-center justify-center transition-transform active:scale-95 flex-shrink-0"
@@ -253,6 +218,48 @@ const SinglePlayer = ({
     );
 };
 
+/** Prev / dots / next under the card, so nothing sits on top of the cover art. */
+const TrackNav = ({
+    tracks,
+    index,
+    onSelect,
+    onPrev,
+    onNext,
+}: {
+    tracks: Track[];
+    index: number;
+    onSelect: (i: number) => void;
+    onPrev: () => void;
+    onNext: () => void;
+}) => (
+    <div className="mt-4 short:mt-2 flex items-center justify-center gap-4">
+        <button
+            onClick={onPrev}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-cat-orange hover:text-cat-orange"
+            aria-label="Previous Track"
+        >
+            <FaChevronLeft size={12} />
+        </button>
+        <div className="flex gap-2">
+            {tracks.map((track, idx) => (
+                <button
+                    key={track.title}
+                    onClick={() => onSelect(idx)}
+                    className={`h-2 rounded-full transition-all ${idx === index ? "w-6 bg-cat-orange" : "w-2 bg-white/20"}`}
+                    aria-label={`Show ${track.title}`}
+                />
+            ))}
+        </div>
+        <button
+            onClick={onNext}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-cat-orange hover:text-cat-orange"
+            aria-label="Next Track"
+        >
+            <FaChevronRight size={12} />
+        </button>
+    </div>
+);
+
 const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
     const { lang } = useLanguage();
     const p = useLocalePath();
@@ -308,29 +315,22 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleTouchEnd}
-                    className="mx-auto max-w-sm [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[26rem] touch-pan-y"
+                    className="mx-auto w-full max-w-[21rem] short:max-w-[15rem] xshort:max-w-[11rem] [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[25rem] touch-pan-y"
                 >
                     <SinglePlayer
                         track={tracks[mobileTrackIndex]}
+                    />
+                    <TrackNav
+                        tracks={tracks}
+                        index={mobileTrackIndex}
+                        onSelect={setMobileTrackIndex}
                         onPrev={handlePrev}
                         onNext={handleNext}
-                        showControls
-                        large
                     />
-                    <div className="mt-4 flex justify-center gap-2">
-                        {tracks.map((track, idx) => (
-                            <button
-                                key={track.title}
-                                onClick={() => setMobileTrackIndex(idx)}
-                                className={`h-2 rounded-full transition-all ${idx === mobileTrackIndex ? "w-6 bg-cat-orange" : "w-2 bg-white/20"}`}
-                                aria-label={`Show ${track.title}`}
-                            />
-                        ))}
-                    </div>
                 </div>
             )}
 
-            {!compact && <div className="block md:hidden max-w-xs mx-auto px-2">
+            {!compact && <div className="block md:hidden w-full max-w-[21rem] short:max-w-[15rem] mx-auto px-2">
                 <div
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
@@ -339,27 +339,16 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                 >
                     <SinglePlayer
                         track={tracks[mobileTrackIndex]}
-                        onPrev={handlePrev}
-                        onNext={handleNext}
-                        showControls
-                        large
                     />
                 </div>
 
-                {/* Mobile indicators */}
-                <div className="flex justify-center gap-2 mt-4">
-                    {tracks.map((_, idx) => (
-                        <button
-                            key={idx}
-                            onClick={() => setMobileTrackIndex(idx)}
-                            className={`h-2 rounded-full transition-all ${idx === mobileTrackIndex
-                                ? "w-6 bg-cat-orange"
-                                : "w-2 bg-white/20"
-                                }`}
-                            aria-label={`Go to track ${idx + 1}`}
-                        />
-                    ))}
-                </div>
+                <TrackNav
+                    tracks={tracks}
+                    index={mobileTrackIndex}
+                    onSelect={setMobileTrackIndex}
+                    onPrev={handlePrev}
+                    onNext={handleNext}
+                />
             </div>}
 
             {/* Desktop / Tablet: one row, newest first, max 3 visible; older releases scroll in from the right. */}
