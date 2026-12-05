@@ -1,3 +1,4 @@
+import CarouselNav from "@/components/ui/CarouselNav";
 import { useState, useRef, TouchEvent } from "react";
 import { FaSpotify, FaPlay, FaPause, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -130,7 +131,7 @@ const SinglePlayer = ({ track }: { track: Track }) => {
                 {/* Song information: title + artist left, Spotify right */}
                 <div className="relative z-10 flex items-center gap-3 px-1 pt-4 pb-3 short:pt-2.5 short:pb-2 text-left min-w-0">
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-lg sm:text-xl font-black tracking-wider uppercase truncate leading-tight">
+                        <h3 className="text-lg sm:text-xl font-black tracking-wider uppercase leading-tight line-clamp-2 break-words">
                             {track.slug ? (
                                 <Link to={p(`/music/${track.slug}`)} className="hover:text-cat-orange transition-colors">
                                     {track.title}
@@ -173,7 +174,7 @@ const SinglePlayer = ({ track }: { track: Track }) => {
                                 )}
                             </button>
 
-                            <span className="text-[10px] font-mono text-white/40 w-7 text-left">
+                            <span className="shrink-0 text-[10px] font-mono text-white/40 w-7 text-left">
                                 {formatTime(currentTime)}
                             </span>
 
@@ -189,7 +190,7 @@ const SinglePlayer = ({ track }: { track: Track }) => {
                                     audioRef.current.currentTime = time;
                                     setCurrentTime(time);
                                 }}
-                                className="w-full h-1 accent-cat-orange appearance-none cursor-pointer"
+                                className="lc-range min-w-0 flex-1 h-1 rounded-full appearance-none cursor-pointer"
                                 style={{
                                     background: `linear-gradient(
                                         to right,
@@ -201,7 +202,7 @@ const SinglePlayer = ({ track }: { track: Track }) => {
                                 }}
                             />
 
-                            <span className="text-[10px] font-mono text-white/40 w-7 text-right">
+                            <span className="shrink-0 text-[10px] font-mono text-white/40 w-7 text-right">
                                 {formatTime(duration)}
                             </span>
                         </div>
@@ -217,48 +218,6 @@ const SinglePlayer = ({ track }: { track: Track }) => {
         </div>
     );
 };
-
-/** Prev / dots / next under the card, so nothing sits on top of the cover art. */
-const TrackNav = ({
-    tracks,
-    index,
-    onSelect,
-    onPrev,
-    onNext,
-}: {
-    tracks: Track[];
-    index: number;
-    onSelect: (i: number) => void;
-    onPrev: () => void;
-    onNext: () => void;
-}) => (
-    <div className="mt-4 short:mt-2 flex items-center justify-center gap-4">
-        <button
-            onClick={onPrev}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-cat-orange hover:text-cat-orange"
-            aria-label="Previous Track"
-        >
-            <FaChevronLeft size={12} />
-        </button>
-        <div className="flex gap-2">
-            {tracks.map((track, idx) => (
-                <button
-                    key={track.title}
-                    onClick={() => onSelect(idx)}
-                    className={`h-2 rounded-full transition-all ${idx === index ? "w-6 bg-cat-orange" : "w-2 bg-white/20"}`}
-                    aria-label={`Show ${track.title}`}
-                />
-            ))}
-        </div>
-        <button
-            onClick={onNext}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-cat-orange hover:text-cat-orange"
-            aria-label="Next Track"
-        >
-            <FaChevronRight size={12} />
-        </button>
-    </div>
-);
 
 const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
     const { lang } = useLanguage();
@@ -315,22 +274,16 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleTouchEnd}
-                    className="mx-auto w-full max-w-[21rem] short:max-w-[15rem] xshort:max-w-[11rem] [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[25rem] touch-pan-y"
+                    className="mx-auto w-full max-w-[21rem] sm:short:max-w-[15rem] sm:xshort:max-w-[11rem] [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[25rem] touch-pan-y"
                 >
                     <SinglePlayer
                         track={tracks[mobileTrackIndex]}
                     />
-                    <TrackNav
-                        tracks={tracks}
-                        index={mobileTrackIndex}
-                        onSelect={setMobileTrackIndex}
-                        onPrev={handlePrev}
-                        onNext={handleNext}
-                    />
+                    <CarouselNav count={tracks.length} index={mobileTrackIndex} onSelect={setMobileTrackIndex} onPrev={handlePrev} onNext={handleNext} labels={tracks.map((tr) => tr.title)} />
                 </div>
             )}
 
-            {!compact && <div className="block md:hidden w-full max-w-[21rem] short:max-w-[15rem] mx-auto px-2">
+            {!compact && <div className="block md:hidden w-full max-w-[21rem] mx-auto px-2">
                 <div
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
@@ -342,13 +295,7 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                     />
                 </div>
 
-                <TrackNav
-                    tracks={tracks}
-                    index={mobileTrackIndex}
-                    onSelect={setMobileTrackIndex}
-                    onPrev={handlePrev}
-                    onNext={handleNext}
-                />
+                <CarouselNav count={tracks.length} index={mobileTrackIndex} onSelect={setMobileTrackIndex} onPrev={handlePrev} onNext={handleNext} labels={tracks.map((tr) => tr.title)} />
             </div>}
 
             {/* Desktop / Tablet: one row, newest first, max 3 visible; older releases scroll in from the right. */}

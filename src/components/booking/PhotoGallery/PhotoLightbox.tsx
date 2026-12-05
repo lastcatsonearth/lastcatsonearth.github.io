@@ -1,3 +1,4 @@
+import { NavArrow } from "@/components/ui/CarouselNav";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import type { PhotoGalleryTranslations, PhotoSelection, ShowGallery } from "./photoGallery.types";
@@ -73,16 +74,15 @@ const PhotoLightbox = ({
                             <div className="w-6 h-6 border-2 border-cat-orange border-t-transparent rounded-full animate-spin" />
                         </div>
                     )}
-                    <button
-                        className="absolute left-2 z-20 text-white/80 hover:text-cat-orange text-2xl w-9 h-9 flex items-center justify-center transition-all bg-black/50 hover:bg-black/80 rounded-full border border-white/10 select-none shadow-md backdrop-blur-xs"
+                    <NavArrow
+                        dir="prev"
+                        className="absolute left-2 z-20"
                         onClick={(e) => {
                             e.stopPropagation();
                             onPrevious();
                         }}
-                        aria-label="Previous photo"
-                    >
-                        ‹
-                    </button>
+                        label="Previous photo"
+                    />
                     <img
                         key={`${selection.showIdx}-${selection.photoIdx}`}
                         src={show.photos[selection.photoIdx]}
@@ -91,16 +91,15 @@ const PhotoLightbox = ({
                         className={`max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-8rem)] w-auto h-auto object-contain rounded select-none transition-opacity duration-200 ${isLoading ? "opacity-30" : "opacity-100"
                             }`}
                     />
-                    <button
-                        className="absolute right-2 z-20 text-white/80 hover:text-cat-orange text-2xl w-9 h-9 flex items-center justify-center transition-all bg-black/50 hover:bg-black/80 rounded-full border border-white/10 select-none shadow-md backdrop-blur-xs"
+                    <NavArrow
+                        dir="next"
+                        className="absolute right-2 z-20"
                         onClick={(e) => {
                             e.stopPropagation();
                             onNext();
                         }}
-                        aria-label="Next photo"
-                    >
-                        ›
-                    </button>
+                        label="Next photo"
+                    />
                 </div>
 
                 <div className="mt-2.5 text-center w-full px-2">

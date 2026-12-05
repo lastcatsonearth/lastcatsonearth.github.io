@@ -2,6 +2,7 @@ import { ytThumbProps } from "@/config/youtubeThumb";
 import { useState, useEffect, useRef } from "react";
 import React from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import CarouselNav from "@/components/ui/CarouselNav";
 
 export interface LiveVideo {
     id: string;
@@ -96,14 +97,7 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                 {t.headline}
             </h3>
 
-            <div className="relative flex w-full max-w-6xl items-center justify-center px-11 sm:px-12">
-                <button
-                    onClick={prev}
-                    className="absolute left-0 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80"
-                    aria-label="Previous videos"
-                >
-                    ‹
-                </button>
+            <div className="relative flex w-full max-w-6xl items-center justify-center px-4 sm:px-6">
 
                 <div
                     className="flex w-full items-center justify-center"
@@ -152,14 +146,16 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                     </div>
                 </div>
 
-                <button
-                    onClick={next}
-                    className="absolute right-0 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80"
-                    aria-label="Next videos"
-                >
-                    ›
-                </button>
             </div>
+
+            <CarouselNav
+                count={liveVideos.length}
+                index={startIdx}
+                onSelect={setStartIdx}
+                onPrev={prev}
+                onNext={next}
+                labels={liveVideos.map((v) => v.title)}
+            />
 
             <a
                 href="https://www.youtube.com/@lastcatsonearth/playlists"
