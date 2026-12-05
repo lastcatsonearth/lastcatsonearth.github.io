@@ -96,10 +96,10 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                 {t.headline}
             </h3>
 
-            <div className="relative flex w-full max-w-5xl items-center justify-center px-3 sm:px-12">
+            <div className="relative flex w-full max-w-5xl items-center justify-center px-11 sm:px-12">
                 <button
                     onClick={prev}
-                    className="absolute left-5 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80 sm:left-0"
+                    className="absolute left-0 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80"
                     aria-label="Previous videos"
                 >
                     ‹
@@ -118,35 +118,36 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
                                 onClick={() =>
                                     onVideoSelect(`https://www.youtube.com/embed/${video.id}?autoplay=1`)
                                 }
-                                className="relative aspect-square lg:aspect-[4/5] short:lg:aspect-square xshort:lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-1.5 cursor-pointer group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"                            >
-                                <div className="absolute inset-0 z-20 m-2 rounded-2xl border border-dashed border-white/5 transition group-hover:border-cat-orange/30" />
+                                className="relative flex w-full flex-col rounded-2xl overflow-hidden bg-white/[0.02] border border-white/10 p-1.5 cursor-pointer group shadow-xl transition-transform duration-300 hover:scale-[1.02] select-none"
+                            >
+                                <div className="pointer-events-none absolute inset-0 z-20 m-1 rounded-2xl border border-dashed border-white/5 transition group-hover:border-cat-orange/30" />
 
-                                <img
-                                    {...ytThumbProps(video.id)}
-                                    alt={`${video.title} – Last Cats on Earth live at ${video.venue}`}
-                                    loading="lazy"
-                                    decoding="async"
-                                    draggable={false}
-                                    className="pointer-events-none h-full w-full object-cover"
-                                />
-
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40" />
-
-                                <div className="absolute inset-0 z-20 flex items-center justify-center">
-                                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-black/60 transition group-hover:bg-cat-orange sm:h-12 sm:w-12">
-                                        <svg className="ml-0.5 h-6 w-6 fill-white sm:h-5 sm:w-5" viewBox="0 0 24 24">
-                                            <path d="M8 5v14l11-7z" />
-                                        </svg>
-                                    </div>
+                                {/* The thumbnail carries its own title text: show it whole (16:9, no crop, no overlay). */}
+                                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+                                    <img
+                                        {...ytThumbProps(video.id)}
+                                        alt={`${video.title} – Last Cats on Earth live at ${video.venue}`}
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable={false}
+                                        className="pointer-events-none h-full w-full object-cover"
+                                    />
                                 </div>
 
-                                <div className="absolute bottom-5 left-5 right-5 z-20">
-                                    <p className="mb-1 text-[10px] uppercase tracking-widest text-cat-orange">
-                                        {video.venue}
-                                    </p>
-                                    <h4 className="truncate text-lg font-bold uppercase tracking-wide text-white sm:text-base">
-                                        {video.title}
-                                    </h4>
+                                <div className="flex items-center gap-3 px-2.5 pb-2.5 pt-3 text-left">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/60 transition group-hover:border-cat-orange group-hover:bg-cat-orange">
+                                        <svg className="ml-0.5 h-4 w-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </span>
+                                    <span className="min-w-0">
+                                        <h4 className="truncate text-base font-bold uppercase tracking-wide text-white">
+                                            {video.title}
+                                        </h4>
+                                        <p className="mt-0.5 truncate text-[10px] uppercase tracking-widest text-cat-orange">
+                                            {video.venue}
+                                        </p>
+                                    </span>
                                 </div>
                             </div>
                         ))}
@@ -155,7 +156,7 @@ const VideoCarousel = ({ onVideoSelect }: VideoCarouselProps) => {
 
                 <button
                     onClick={next}
-                    className="absolute right-5 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80 sm:right-0"
+                    className="absolute right-0 z-30 rounded-full bg-black/60 p-3 text-white backdrop-blur-sm transition hover:bg-cat-orange/80"
                     aria-label="Next videos"
                 >
                     ›

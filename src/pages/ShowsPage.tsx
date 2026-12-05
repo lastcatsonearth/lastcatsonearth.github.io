@@ -66,7 +66,7 @@ const ShowsPage = () => {
 
                 <section className="pb-20 sm:pb-28" aria-labelledby="archive">
                     <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-cat-orange">{t.archive}</p>
-                    <h2 id="archive" className="mt-3 text-3xl font-black uppercase tracking-tight sm:text-5xl">{t.archiveHeading}</h2>
+                    <h2 id="archive" className="mt-3 text-3xl font-black uppercase tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">{t.archiveHeading}</h2>
 
                     <ol className="mt-10 space-y-6">
                         {shows.map((show, i) => {
@@ -89,7 +89,7 @@ const ShowsPage = () => {
                                         <div className="flex flex-col justify-between gap-8 p-6 sm:p-10">
                                             <div>
                                                 <p className="text-xs font-black uppercase tracking-[0.25em] text-cat-orange">{formatShowDate(show.date, lang)}</p>
-                                                <h3 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-tight sm:text-6xl">{show.title}</h3>
+                                                <h3 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">{show.title}</h3>
                                                 <p className="mt-2 text-sm font-bold uppercase tracking-wider text-white/50">{show.city[lang]}, {show.country[lang]}</p>
                                                 <p className="mt-5 max-w-md text-sm leading-7 text-white/70 sm:text-base">{show.text[lang]}</p>
                                             </div>

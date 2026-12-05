@@ -214,21 +214,23 @@ const ReleasePage = () => {
                         <button
                             type="button"
                             onClick={() => setVideo(`https://www.youtube-nocookie.com/embed/${release.videoId}?autoplay=1`)}
-                            className="group relative mt-5 block aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 text-left"
+                            className="group mt-5 block w-full text-left"
                             aria-label={`${t.play}: ${release.title} – ${t.video}`}
                         >
-                            <img
-                                {...ytThumbProps(release.videoId)}
-                                alt={`${release.title} – ${t.video} – ${SITE_NAME}`}
-                                loading="lazy"
-                                className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
-                            />
-                            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                            <span className="absolute bottom-4 left-4 flex items-center gap-3 sm:bottom-6 sm:left-6">
-                                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cat-orange text-black transition group-hover:scale-110">
-                                    <Play className="ml-0.5 h-5 w-5 fill-current" />
+                            {/* The thumbnail carries its own title text: no dark overlay, no text on top of it. */}
+                            <span className="relative block aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+                                <img
+                                    {...ytThumbProps(release.videoId)}
+                                    alt={`${release.title} – ${t.video} – ${SITE_NAME}`}
+                                    loading="lazy"
+                                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                />
+                            </span>
+                            <span className="mt-3 flex items-center gap-3 px-1">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cat-orange text-black transition group-hover:scale-110">
+                                    <Play className="ml-0.5 h-4 w-4 fill-current" />
                                 </span>
-                                <span className="text-lg font-black uppercase tracking-wide">{release.title} · {t.video}</span>
+                                <span className="text-lg font-black uppercase tracking-wide group-hover:text-cat-orange">{release.title} · {t.video}</span>
                             </span>
                         </button>
                     </section>
