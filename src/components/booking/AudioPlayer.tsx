@@ -274,7 +274,7 @@ const AudioPlayer = ({ compact = false }: { compact?: boolean }) => {
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleTouchEnd}
-                    className="mx-auto w-full max-w-[21rem] sm:short:max-w-[15rem] sm:xshort:max-w-[11rem] [@media(min-width:1024px)_and_(min-height:821px)]:max-w-[25rem] touch-pan-y"
+                    className="mx-auto w-full max-w-[21rem] [@media(min-width:640px)_and_(max-width:1023px)_and_(max-height:820px)]:max-w-[15rem] [@media(min-width:640px)_and_(max-width:1023px)_and_(max-height:680px)]:max-w-[11rem] lg:max-w-full lg:w-[clamp(17rem,calc(100dvh-22rem),30rem)] touch-pan-y"
                 >
                     <SinglePlayer
                         track={tracks[mobileTrackIndex]}

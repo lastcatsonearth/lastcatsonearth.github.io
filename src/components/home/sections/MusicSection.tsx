@@ -28,7 +28,7 @@ export const MusicSection = ({ copy }: MusicSectionProps) => {
             <div
                 className={`mx-auto w-full max-w-6xl ${isLandscapePhone
                     ? "grid grid-cols-2 items-center gap-4 px-2"
-                    : `grid gap-2 sm:gap-0 lg:grid-cols-[1fr_0.8fr] lg:items-center ${homeSpacing.musicGrid}`
+                    : `grid gap-2 sm:gap-0 lg:grid-cols-[1fr_1fr] lg:items-center ${homeSpacing.musicGrid}`
                     }`}
             >
                 {/* Colonna Sinistra / Info */}
