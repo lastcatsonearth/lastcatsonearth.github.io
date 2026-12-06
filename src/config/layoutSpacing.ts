@@ -13,7 +13,7 @@ export const homeSpacing = {
   shortGrid: "gap-10",
   liveSection: "px-5 py-16 sm:px-10 sm:py-24",
   liveHeader: "mb-10 gap-4",
-  musicSection: "px-5 py-16 sm:px-10 sm:py-24",
+  musicSection: "px-5 py-16 sm:px-10 sm:py-24 lg:py-10",
   musicGrid: "gap-10",
   finalCta: "px-5 py-20 sm:px-10 sm:py-28",
   finalCtaGrid: "gap-8",
