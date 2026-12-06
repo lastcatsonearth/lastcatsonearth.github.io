@@ -83,6 +83,7 @@ Hey oh, hey oh, hey oh, will you make me stay?
 Hey oh, hey oh, hey oh, will you make me stay?`,
         credits: `Music: Alessandro Gessi
 Lyrics: Antonio Coppola
+Production: Max Wopinski (Burning Tube)
 
 Antonio Coppola – vocals
 Alessandro Gessi – guitar
@@ -162,6 +163,15 @@ never stop (free myself from desire)
 never stop (let me take you from behind)
 never stop (yeah I stack every flow cause I..)
 NEVER STOP!`,
+        credits: `Music: Alessandro Gessi
+Lyrics: Antonio Coppola
+Production: Max Wopinski (Burning Tube)
+
+Antonio Coppola – vocals
+Alessandro Gessi – guitar
+Christopher Kraus – guitar
+Tim Tischler – bass
+Thomas Matten – drums`,
         links: [
             { label: "Bandcamp", href: "https://lastcatsonearth.bandcamp.com/track/never-stop" },
             { label: "Spotify", href: "https://open.spotify.com/track/7AJohGsgWQTzB32uLrYuYk" },
@@ -210,6 +220,15 @@ I know what you want, I know what you want
 I know what you want, I know what you want
 
 I know you want a flashback!`,
+        credits: `Music: Alessandro Gessi
+Lyrics: Antonio Coppola
+Production: Max Wopinski (Burning Tube)
+
+Antonio Coppola – vocals
+Alessandro Gessi – guitar
+Christopher Kraus – guitar
+Tim Tischler – bass
+Thomas Matten – drums`,
         links: [
             { label: "Bandcamp", href: "https://lastcatsonearth.bandcamp.com/track/flashback" },
             { label: "Spotify", href: "https://open.spotify.com/track/71CmWXdlgbG0qiwAzn459K" },
