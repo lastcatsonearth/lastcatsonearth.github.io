@@ -33,7 +33,7 @@ const SocialIcon = ({ href, label, children, accent }: { href: string; label: st
             {label}
             <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-primary" />
         </span>
-        <span className={`p-3 ${accent} transition-all duration-300 group-hover:scale-110 group-hover:brightness-110`}>
+        <span className={`p-2 sm:p-3 ${accent} transition-all duration-300 group-hover:scale-110 group-hover:brightness-110`}>
             {children}
         </span>
     </a>
@@ -55,10 +55,10 @@ const Footer = ({ compact = false, onOrange = false }: { compact?: boolean; onOr
         <footer>
             <p className={`mb-1 text-center text-sm font-bold uppercase tracking-[0.2em] ${accent}`}>{t.follow}</p>
 
-            <div className="-mt-1 flex flex-nowrap items-center justify-center">
+            <div className="-mt-1 flex flex-wrap items-center justify-center px-2">
                 {socialsWithMail.map(({ label, href, Icon }) => (
                     <SocialIcon key={label} href={href} label={label} accent={accent}>
-                        <Icon className="h-7 w-7" />
+                        <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                     </SocialIcon>
                 ))}
             </div>
