@@ -2,7 +2,7 @@
 // Change a link here and it updates the header, footer, links page and nav.
 import type { ComponentType } from "react";
 import { Instagram, Mail, Youtube } from "lucide-react";
-import { FaApple, FaFacebook, FaSpotify, FaTiktok } from "react-icons/fa";
+import { FaApple, FaBandcamp, FaFacebook, FaSpotify, FaTiktok } from "react-icons/fa";
 
 export const SITE_URL = "https://lastcatsonearth.de";
 export const SITE_NAME = "Last Cats on Earth";
@@ -25,6 +25,7 @@ export const socials: Social[] = [
     { label: "TikTok", href: "https://www.tiktok.com/@lastcatsonearthband", Icon: FaTiktok },
     { label: "Spotify", href: "https://open.spotify.com/artist/2nW6fmoJwCEknAfAVhmGwa", Icon: FaSpotify },
     { label: "Apple Music", href: "https://music.apple.com/at/artist/last-cats-on-earth/1887321356", Icon: FaApple },
+    { label: "Bandcamp", href: "https://lastcatsonearth.bandcamp.com", Icon: FaBandcamp },
 ];
 
 /** Socials + the contact mail, for icon rows that also show "Contact". */
