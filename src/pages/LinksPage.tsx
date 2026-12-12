@@ -109,8 +109,40 @@ const LinksPage = () => {
   const p = useLocalePath();
   const t = copy[lang];
   const nextGigs = upcomingGigs().slice(0, 2);
+  // The "current moment" goes on top: the next show if it is within 30 days, otherwise the latest release.
+  const showSoon =
+    nextGigs.length > 0 && new Date(`${nextGigs[0].date}T23:59:59Z`).getTime() - Date.now() <= 30 * 24 * 60 * 60 * 1000;
   const releaseCountdown = useReleaseCountdown(latestRelease.releaseAt);
   const releaseDay = new Date(latestRelease.releaseAt).toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
+
+  const gigList = nextGigs.length > 0 && (
+    <ul className="mt-3 space-y-2.5">
+      {nextGigs.map((gig, i) => (
+        <li key={gig.date}>
+          <FeatureRow
+            tag={i === 0 ? t.nextShow : t.alsoLive}
+            title={`${formatGigDate(gig.date, lang, { day: "numeric", month: "short" })} · ${gig.venue}, ${gig.city[lang]}`}
+            image={gig.flyer ? <img src={gig.flyer} alt="" className="h-full w-full object-cover object-top" /> : <span className="h-full w-full bg-cat-orange" />}
+            href={gig.url}
+            external
+          />
+        </li>
+      ))}
+    </ul>
+  );
+
+  const releaseRow = (
+    <ul className="mt-3 space-y-2.5">
+      <li>
+        <FeatureRow
+          tag={releaseCountdown.released ? t.latestRelease : t.newSingle}
+          title={`${latestRelease.title} · ${releaseCountdown.released ? t.listenNow : `${t.outOn} ${releaseDay}`}`}
+          image={<img src={latestRelease.cover} alt="" className="h-full w-full object-cover" />}
+          href={p(`/music/${latestRelease.slug}`)}
+        />
+      </li>
+    </ul>
+  );
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -143,21 +175,7 @@ const LinksPage = () => {
           </div>
         </header>
 
-        {nextGigs.length > 0 && (
-          <ul className="mt-3 space-y-2.5">
-            {nextGigs.map((gig, i) => (
-              <li key={gig.date}>
-                <FeatureRow
-                  tag={i === 0 ? t.nextShow : t.alsoLive}
-                  title={`${formatGigDate(gig.date, lang, { day: "numeric", month: "short" })} · ${gig.venue}, ${gig.city[lang]}`}
-                  image={gig.flyer ? <img src={gig.flyer} alt="" className="h-full w-full object-cover object-top" /> : <span className="h-full w-full bg-cat-orange" />}
-                  href={gig.url}
-                  external
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+        {showSoon ? gigList : releaseRow}
 
         <Link
           to={p("/contact")}
@@ -170,15 +188,9 @@ const LinksPage = () => {
           <ArrowUpRight className="h-6 w-6 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
 
+        {showSoon ? releaseRow : gigList}
+
         <ul className="mt-3 space-y-2.5">
-          <li>
-            <FeatureRow
-              tag={releaseCountdown.released ? t.latestRelease : t.newSingle}
-              title={`${latestRelease.title} · ${releaseCountdown.released ? t.listenNow : `${t.outOn} ${releaseDay}`}`}
-              image={<img src={latestRelease.cover} alt="" className="h-full w-full object-cover" />}
-              href={p(`/music/${latestRelease.slug}`)}
-            />
-          </li>
           <li>
             <FeatureRow
               tag={t.review}
