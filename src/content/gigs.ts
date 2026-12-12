@@ -4,6 +4,7 @@ import type { Lang } from "@/i18n/LanguageContext";
 import type { EventDetails } from "@/content/eventSchema";
 import maerchenbazarFlyer from "@/assets/flyers/maerchenbazar-2026-11-28.webp";
 import kennedysFlyer from "@/assets/flyers/kennedys-2026-12-08.webp";
+import bobsFlyer from "@/assets/flyers/bobs-2027-02-05.webp";
 
 export type Gig = EventDetails & {
     /** YYYY-MM-DD */
@@ -43,7 +44,9 @@ export const gigs: Gig[] = [
         city: { de: "Augsburg", en: "Augsburg" },
         countryCode: "DE",
         time: "20:30",
-        url: "https://bobs.de/veranstaltungen/last-cats-on-earth-live-in-bobs-kiezbar/",
+        endTime: "22:30",
+        url: "https://www.bandsintown.com/e/109277079",
+        flyer: bobsFlyer,
         organizer: { name: "BOB'S Augsburg", url: "https://bobs.de/" },
         address: { street: "Ulmer Str. 43", postalCode: "86154" },
         // Announced on the site and on bobs.de on this day
